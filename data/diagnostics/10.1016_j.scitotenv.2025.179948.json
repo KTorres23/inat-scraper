@@ -5,7 +5,7 @@
   "title": "iNaturalist data suggests a recent northward expansion of the upside-down jellyfish, Cassiopea",
   "year": 2025,
   "journal": "Science of The Total Environment",
-  "status": "needs_review_supplementary",
+  "status": "verified",
   "diagnostics": {
     "step_1_docling": {
       "name": "1. IBM Docling Layout & Text Extraction",
@@ -27,16 +27,34 @@
     "step_2_supplementary": {
       "name": "2. Supplementary Material & External Repositories",
       "status": "success",
-      "files_parsed": [],
+      "files_parsed": [
+        "1-s2.0-S0048969725015888-mmc1.docx",
+        "1-s2.0-S0048969725015888-main (1).pdf"
+      ],
       "detected_external_links": [
-        "https://github.com/Myles-wagner/Cassiopea_iNaturalist.git"
+        "Text mention: Appendix A",
+        "Text mention: Supplementary data"
       ],
       "detected_text_mentions": [
         "Appendix A",
         "Supplementary data"
       ],
-      "observations_from_supp": [],
-      "contributors_from_supp": []
+      "observations_from_supp": [
+        15806274,
+        2051875,
+        125671946,
+        176512044,
+        138330349,
+        178025309,
+        217761074,
+        175438772,
+        206467995,
+        132542749,
+        203248447
+      ],
+      "contributors_from_supp": [
+        "tamu"
+      ]
     },
     "step_3_llm": {
       "name": "3. Local Qwen 2.5 Structured Reasoning (Ollama)",
@@ -54,7 +72,12 @@
         ],
         "journal": "Science of the Total Environment",
         "year": 2025,
-        "observations": [],
+        "observations": [
+          {
+            "id": 1276,
+            "url": "https://www.inaturalist.org/observations/1276"
+          }
+        ],
         "contributors": [
           {
             "username": "steve and laura schuetz",
@@ -102,11 +125,14 @@
             "role": "acknowledged_contributor"
           }
         ],
-        "supplementary_references": [
-          "https://github.com/Myles-wagner/Cassiopea_iNaturalist.git"
-        ]
+        "supplementary_references": []
       },
-      "candidate_observations": [],
+      "candidate_observations": [
+        {
+          "id": 1276,
+          "url": "https://www.inaturalist.org/observations/1276"
+        }
+      ],
       "candidate_contributors": [
         {
           "username": "steve and laura schuetz",
@@ -180,38 +206,226 @@
     "step_5_inat_ground_truth": {
       "name": "5. iNaturalist API Ground Truth Verification",
       "status": "success",
-      "total_candidate_obs": 0,
-      "verified_observations": [],
+      "total_candidate_obs": 11,
+      "verified_observations": [
+        {
+          "id": 125671946,
+          "taxon": "Cassiopea andromeda",
+          "common_name": "Mangrove Upsidedown Jelly",
+          "observer": "ksoluri",
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/213141425/medium.jpg",
+          "quality_grade": "research"
+        },
+        {
+          "id": 132542749,
+          "taxon": "Cassiopea andromeda",
+          "common_name": "Mangrove Upsidedown Jelly",
+          "observer": "taarnersuaq",
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/225700496/medium.jpg",
+          "quality_grade": "research"
+        },
+        {
+          "id": 138330349,
+          "taxon": "Cassiopea andromeda",
+          "common_name": "Mangrove Upsidedown Jelly",
+          "observer": "jenarricale",
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/236411259/medium.jpg",
+          "quality_grade": "research"
+        },
+        {
+          "id": 15806274,
+          "taxon": "Apiaceae",
+          "common_name": "carrot family",
+          "observer": "stefaniadalpra",
+          "photo_url": "https://static.inaturalist.org/photos/23626309/medium.jpeg",
+          "quality_grade": "needs_id"
+        },
+        {
+          "id": 175438772,
+          "taxon": "Cassiopea andromeda",
+          "common_name": "Mangrove Upsidedown Jelly",
+          "observer": "dbond",
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/304895684/medium.jpg",
+          "quality_grade": "research"
+        },
+        {
+          "id": 176512044,
+          "taxon": "Cassiopea xamachana",
+          "common_name": null,
+          "observer": "herb",
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/306882369/medium.jpg",
+          "quality_grade": "needs_id"
+        },
+        {
+          "id": 178025309,
+          "taxon": "Cassiopea",
+          "common_name": "Upsidedown Jellies",
+          "observer": "hckonen",
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/310339636/medium.jpg",
+          "quality_grade": "needs_id"
+        },
+        {
+          "id": 203248447,
+          "taxon": "Cassiopea",
+          "common_name": "Upsidedown Jellies",
+          "observer": "amandamatthews",
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/359074715/medium.jpg",
+          "quality_grade": "needs_id"
+        },
+        {
+          "id": 2051875,
+          "taxon": "Cassiopea andromeda",
+          "common_name": "Mangrove Upsidedown Jelly",
+          "observer": "anudibranchmom",
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/2469630/medium.jpg",
+          "quality_grade": "research"
+        },
+        {
+          "id": 206467995,
+          "taxon": "Cassiopea andromeda",
+          "common_name": "Mangrove Upsidedown Jelly",
+          "observer": "oliver_g_jones",
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/365160780/medium.jpg",
+          "quality_grade": "research"
+        },
+        {
+          "id": 217761074,
+          "taxon": "Cassiopea",
+          "common_name": "Upsidedown Jellies",
+          "observer": "laulogan",
+          "photo_url": "https://static.inaturalist.org/photos/385267889/medium.jpg",
+          "quality_grade": "needs_id"
+        }
+      ],
       "rejected_observation_ids": [],
       "candidate_usernames_checked": [
-        "stephanie hendricks",
         "tianyang chen",
-        "steve and laura schuetz",
-        "carly lo",
-        "aki ohdera",
-        "amy tan",
+        "andre morandini",
         "cheryl ames",
         "mikayla clark",
-        "andre morandini"
+        "aki ohdera",
+        "carly lo",
+        "steve and laura schuetz",
+        "amy tan",
+        "stephanie hendricks",
+        "tamu"
       ],
-      "verified_usernames": [],
+      "verified_usernames": [
+        "ksoluri",
+        "taarnersuaq",
+        "jenarricale",
+        "stefaniadalpra",
+        "dbond",
+        "herb",
+        "hckonen",
+        "amandamatthews",
+        "anudibranchmom",
+        "oliver_g_jones",
+        "laulogan",
+        "tamu"
+      ],
       "rejected_usernames": [
-        "stephanie hendricks",
         "tianyang chen",
-        "steve and laura schuetz",
-        "carly lo",
-        "aki ohdera",
-        "amy tan",
+        "andre morandini",
         "cheryl ames",
         "mikayla clark",
-        "andre morandini"
+        "aki ohdera",
+        "carly lo",
+        "steve and laura schuetz",
+        "amy tan",
+        "stephanie hendricks"
       ]
     },
     "step_6_curated_citations": {
       "name": "6. Curated Citations & Database Ingestion",
       "status": "success",
-      "total_citations": 0,
-      "citations": [],
+      "total_citations": 12,
+      "citations": [
+        {
+          "contributor": "ksoluri",
+          "observation_id": 125671946,
+          "role": "distribution_record",
+          "context": "Listed in supplementary dataset table",
+          "source": "supplementary_table"
+        },
+        {
+          "contributor": "taarnersuaq",
+          "observation_id": 132542749,
+          "role": "distribution_record",
+          "context": "Listed in supplementary dataset table",
+          "source": "supplementary_table"
+        },
+        {
+          "contributor": "jenarricale",
+          "observation_id": 138330349,
+          "role": "distribution_record",
+          "context": "Listed in supplementary dataset table",
+          "source": "supplementary_table"
+        },
+        {
+          "contributor": "stefaniadalpra",
+          "observation_id": 15806274,
+          "role": "distribution_record",
+          "context": "Listed in supplementary dataset table",
+          "source": "supplementary_table"
+        },
+        {
+          "contributor": "dbond",
+          "observation_id": 175438772,
+          "role": "distribution_record",
+          "context": "Listed in supplementary dataset table",
+          "source": "supplementary_table"
+        },
+        {
+          "contributor": "herb",
+          "observation_id": 176512044,
+          "role": "distribution_record",
+          "context": "Listed in supplementary dataset table",
+          "source": "supplementary_table"
+        },
+        {
+          "contributor": "hckonen",
+          "observation_id": 178025309,
+          "role": "distribution_record",
+          "context": "Listed in supplementary dataset table",
+          "source": "supplementary_table"
+        },
+        {
+          "contributor": "amandamatthews",
+          "observation_id": 203248447,
+          "role": "distribution_record",
+          "context": "Listed in supplementary dataset table",
+          "source": "supplementary_table"
+        },
+        {
+          "contributor": "anudibranchmom",
+          "observation_id": 2051875,
+          "role": "distribution_record",
+          "context": "Listed in supplementary dataset table",
+          "source": "supplementary_table"
+        },
+        {
+          "contributor": "oliver_g_jones",
+          "observation_id": 206467995,
+          "role": "distribution_record",
+          "context": "Listed in supplementary dataset table",
+          "source": "supplementary_table"
+        },
+        {
+          "contributor": "laulogan",
+          "observation_id": 217761074,
+          "role": "distribution_record",
+          "context": "Listed in supplementary dataset table",
+          "source": "supplementary_table"
+        },
+        {
+          "contributor": "tamu",
+          "observation_id": null,
+          "role": "acknowledged_contributor",
+          "context": "Listed as observer in supplementary table",
+          "source": "acknowledgments"
+        }
+      ],
       "saved_to_db": true
     }
   }
