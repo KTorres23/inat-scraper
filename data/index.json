@@ -10,10 +10,11 @@
     "2021": "data/papers/2021.json"
   },
   "total_papers": 4,
-  "total_observations": 10,
+  "total_observations": 9,
   "status_counts": {
     "needs_doi_input": 1,
     "inat_usage_only": 1,
-    "verified": 2
+    "needs_review_supplementary": 1,
+    "verified": 1
   }
 }

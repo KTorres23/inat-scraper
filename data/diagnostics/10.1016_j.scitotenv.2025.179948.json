@@ -5,7 +5,7 @@
   "title": "iNaturalist data suggests a recent northward expansion of the upside-down jellyfish, Cassiopea",
   "year": 2025,
   "journal": "Science of The Total Environment",
-  "status": "verified",
+  "status": "needs_review_supplementary",
   "diagnostics": {
     "step_1_docling": {
       "name": "1. IBM Docling Layout & Text Extraction",
@@ -28,7 +28,13 @@
       "name": "2. Supplementary Material & External Repositories",
       "status": "success",
       "files_parsed": [],
-      "detected_external_links": [],
+      "detected_external_links": [
+        "https://github.com/Myles-wagner/Cassiopea_iNaturalist.git"
+      ],
+      "detected_text_mentions": [
+        "Appendix A",
+        "Supplementary data"
+      ],
       "observations_from_supp": [],
       "contributors_from_supp": []
     },
@@ -48,12 +54,7 @@
         ],
         "journal": "Science of the Total Environment",
         "year": 2025,
-        "observations": [
-          {
-            "id": 1276,
-            "url": "https://www.inaturalist.org/observations/1276"
-          }
-        ],
+        "observations": [],
         "contributors": [
           {
             "username": "steve and laura schuetz",
@@ -105,12 +106,7 @@
           "https://github.com/Myles-wagner/Cassiopea_iNaturalist.git"
         ]
       },
-      "candidate_observations": [
-        {
-          "id": 1276,
-          "url": "https://www.inaturalist.org/observations/1276"
-        }
-      ],
+      "candidate_observations": [],
       "candidate_contributors": [
         {
           "username": "steve and laura schuetz",
@@ -184,57 +180,38 @@
     "step_5_inat_ground_truth": {
       "name": "5. iNaturalist API Ground Truth Verification",
       "status": "success",
-      "total_candidate_obs": 1,
-      "verified_observations": [
-        {
-          "id": 1276,
-          "taxon": "Callicarpa americana",
-          "common_name": "American beautyberry",
-          "observer": "tgaw",
-          "photo_url": "https://static.inaturalist.org/photos/1498/medium.jpg",
-          "quality_grade": "research"
-        }
-      ],
+      "total_candidate_obs": 0,
+      "verified_observations": [],
       "rejected_observation_ids": [],
       "candidate_usernames_checked": [
-        "steve and laura schuetz",
+        "stephanie hendricks",
         "tianyang chen",
-        "andre morandini",
+        "steve and laura schuetz",
+        "carly lo",
         "aki ohdera",
         "amy tan",
+        "cheryl ames",
         "mikayla clark",
-        "carly lo",
-        "stephanie hendricks",
-        "cheryl ames"
+        "andre morandini"
       ],
-      "verified_usernames": [
-        "tgaw"
-      ],
+      "verified_usernames": [],
       "rejected_usernames": [
-        "steve and laura schuetz",
+        "stephanie hendricks",
         "tianyang chen",
-        "andre morandini",
+        "steve and laura schuetz",
+        "carly lo",
         "aki ohdera",
         "amy tan",
+        "cheryl ames",
         "mikayla clark",
-        "carly lo",
-        "stephanie hendricks",
-        "cheryl ames"
+        "andre morandini"
       ]
     },
     "step_6_curated_citations": {
       "name": "6. Curated Citations & Database Ingestion",
       "status": "success",
-      "total_citations": 1,
-      "citations": [
-        {
-          "contributor": "tgaw",
-          "observation_id": 1276,
-          "role": "distribution_record",
-          "context": "Cited in paper",
-          "source": "main_paper"
-        }
-      ],
+      "total_citations": 0,
+      "citations": [],
       "saved_to_db": true
     }
   }

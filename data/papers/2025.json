@@ -28,9 +28,11 @@
     ],
     "journal": "Science of The Total Environment",
     "year": 2025,
-    "status": "verified",
-    "contributors_count": 1,
-    "observations_count": 1,
+    "status": "needs_review_supplementary",
+    "contributors_count": 0,
+    "observations_count": 0,
+    "source_pdf": "submissions/1-s2.0-S0048969725015888-main (1).pdf",
+    "pdf_sha256": "8157934ea349bfa5d058d557da4a80001f1afdcd81ffa9daffad7dd474ce9147",
     "contributions_file": "data/contributions/10.1016_j.scitotenv.2025.179948.json",
     "diagnostics_file": "data/diagnostics/10.1016_j.scitotenv.2025.179948.json"
   }

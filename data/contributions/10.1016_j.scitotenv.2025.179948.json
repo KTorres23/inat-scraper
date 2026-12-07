@@ -5,15 +5,20 @@
   "title": "iNaturalist data suggests a recent northward expansion of the upside-down jellyfish, Cassiopea",
   "year": 2025,
   "journal": "Science of The Total Environment",
-  "status": "verified",
-  "contributions": [
+  "status": "needs_review_supplementary",
+  "source_pdf": "submissions/1-s2.0-S0048969725015888-main (1).pdf",
+  "pdf_sha256": "8157934ea349bfa5d058d557da4a80001f1afdcd81ffa9daffad7dd474ce9147",
+  "replaced_entries": [
     {
-      "inat_user_id": 170,
-      "inat_username": "tgaw",
-      "observation_id": 1276,
-      "citation_role": "distribution_record",
-      "context_snippet": "Cited in paper",
-      "source": "main_paper"
+      "id": "10.1016/j.scitotenv.2025.179948",
+      "slug": "10.1016_j.scitotenv.2025.179948",
+      "status": "verified",
+      "reasons": [
+        "id",
+        "doi",
+        "title"
+      ]
     }
-  ]
+  ],
+  "contributions": []
 }
