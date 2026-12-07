@@ -20,11 +20,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const suppFileInput = document.getElementById('supp-file-input');
     const selectedPdfName = document.getElementById('selected-pdf-name');
     const startScanBtn = document.getElementById('start-scan-btn');
-    const submitPrBtn = document.getElementById('submit-pr-btn');
-    const ghRepoInput = document.getElementById('gh-repo-input');
-    const ghTokenInput = document.getElementById('gh-token-input');
-    const ghDoiInput = document.getElementById('gh-doi-input');
-    const prSubmitStatus = document.getElementById('pr-submit-status');
+    const directGhUploadLink = document.getElementById('direct-gh-upload-link');
+
+    if (directGhUploadLink) {
+        let targetRepo = 'KTorres23/inat-scraper';
+        if (window.location.hostname.endsWith('.github.io')) {
+            const owner = window.location.hostname.replace('.github.io', '');
+            const repo = window.location.pathname.split('/').filter(Boolean)[0] || 'inat-scraper';
+            targetRepo = `${owner}/${repo}`;
+        }
+        directGhUploadLink.href = `https://github.com/${targetRepo}/upload/main/submissions`;
+    }
     const scanProgress = document.getElementById('scan-progress');
     const progressBarFill = document.getElementById('progress-bar-fill');
     const scanLog = document.getElementById('scan-log');
@@ -655,147 +661,6 @@ document.addEventListener('DOMContentLoaded', () => {
     function handlePdfSelected(file) {
         selectedPdfName.textContent = `Selected: ${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`;
         startScanBtn.disabled = false;
-        if (submitPrBtn) submitPrBtn.disabled = false;
-    }
-
-    function fileToBase64(file) {
-        return new Promise((resolve, reject) => {
-            const reader = new FileReader();
-            reader.onload = () => {
-                const res = String(reader.result || '');
-                resolve(res.split(',')[1] || '');
-            };
-            reader.onerror = reject;
-            reader.readAsDataURL(file);
-        });
-    }
-
-    if (submitPrBtn) {
-        submitPrBtn.addEventListener('click', async () => {
-            if (!pdfFileInput.files || pdfFileInput.files.length === 0) return;
-            const repoFull = (ghRepoInput ? ghRepoInput.value.trim() : '');
-            const token = (ghTokenInput ? ghTokenInput.value.trim() : '');
-            const manualDoi = (ghDoiInput ? ghDoiInput.value.trim() : '');
-
-            prSubmitStatus.classList.remove('hidden');
-
-            if (!repoFull || !repoFull.includes('/')) {
-                prSubmitStatus.innerHTML = `<p style="color:#fbbf24;">Please enter the target GitHub repository as <code>owner/repo</code> to create a Pull Request.</p>`;
-                return;
-            }
-            if (!token) {
-                prSubmitStatus.innerHTML = `
-                    <p style="color:#fbbf24;">No GitHub Token provided for automatic API PR creation.</p>
-                    <p style="font-size:0.85rem; color:var(--text-muted); margin-top:0.4rem;">
-                        You can either enter a GitHub PAT with <code>repo</code> scope above, or manually upload your PDF into <code>submissions/</code> via
-                        <a href="https://github.com/${encodeURIComponent(repoFull.split('/')[0])}/${encodeURIComponent(repoFull.split('/')[1])}/upload/main/submissions" target="_blank" style="color:var(--primary-mint);">GitHub Web Upload ↗</a> to open a Pull Request.
-                    </p>
-                `;
-                return;
-            }
-
-            const pdfFile = pdfFileInput.files[0];
-            const suppFile = suppFileInput.files[0] || null;
-            submitPrBtn.disabled = true;
-            prSubmitStatus.innerHTML = `<p style="color:var(--primary-mint);">Creating branch and uploading <strong>${escapeHtml(pdfFile.name)}</strong> to GitHub PR...</p>`;
-
-            try {
-                const [owner, repo] = repoFull.split('/');
-                const headers = {
-                    'Authorization': `Bearer ${token}`,
-                    'Accept': 'application/vnd.github+json',
-                    'Content-Type': 'application/json'
-                };
-
-                // 1. Get default branch & HEAD SHA
-                const repoRes = await fetch(`https://api.github.com/repos/${owner}/${repo}`, { headers });
-                if (!repoRes.ok) throw new Error('Could not access GitHub repository (check owner/repo and token).');
-                const repoInfo = await repoRes.json();
-                const baseBranch = repoInfo.default_branch || 'main';
-
-                const refRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/git/ref/heads/${baseBranch}`, { headers });
-                if (!refRes.ok) throw new Error(`Could not resolve base branch ${baseBranch}.`);
-                const refData = await refRes.json();
-                const baseSha = refData.object.sha;
-
-                // 2. Create submission branch
-                const safeStem = pdfFile.name.replace(/[^a-zA-Z0-9._-]+/g, '_');
-                const branchName = `submit/${safeStem.replace(/\.pdf$/i, '')}-${Date.now()}`;
-                const createRefRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/git/refs`, {
-                    method: 'POST',
-                    headers,
-                    body: JSON.stringify({ ref: `refs/heads/${branchName}`, sha: baseSha })
-                });
-                if (!createRefRes.ok) throw new Error('Failed to create PR branch on GitHub.');
-
-                // 3. Upload PDF to submissions/
-                const pdfBase64 = await fileToBase64(pdfFile);
-                const pdfPath = `submissions/${safeStem}`;
-                const uploadPdfRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${pdfPath}`, {
-                    method: 'PUT',
-                    headers,
-                    body: JSON.stringify({
-                        message: `Submit paper PDF: ${pdfFile.name}`,
-                        content: pdfBase64,
-                        branch: branchName
-                    })
-                });
-                if (!uploadPdfRes.ok) throw new Error('Failed to upload PDF to PR branch.');
-
-                // 4. Upload optional supplementary file
-                if (suppFile) {
-                    const suppSafe = suppFile.name.replace(/[^a-zA-Z0-9._-]+/g, '_');
-                    const suppBase64 = await fileToBase64(suppFile);
-                    await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/submissions/${suppSafe}`, {
-                        method: 'PUT',
-                        headers,
-                        body: JSON.stringify({
-                            message: `Add supplementary file: ${suppFile.name}`,
-                            content: suppBase64,
-                            branch: branchName
-                        })
-                    });
-                }
-
-                // 5. Open Pull Request
-                const prBody = [
-                    `Submitted via iNat in Science Web Portal.`,
-                    `- PDF: \`${pdfPath}\``,
-                    suppFile ? `- Supplementary: \`submissions/${suppFile.name}\`` : '',
-                    manualDoi ? `- Submitted DOI: \`${manualDoi}\`` : '',
-                    `\n> Maintainer: apply the \`evaluate\` label to run Docling + Qwen (Ollama) on the self-hosted runner.`
-                ].filter(Boolean).join('\n');
-
-                const prRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/pulls`, {
-                    method: 'POST',
-                    headers,
-                    body: JSON.stringify({
-                        title: `Paper Submission: ${pdfFile.name}`,
-                        head: branchName,
-                        base: baseBranch,
-                        body: prBody
-                    })
-                });
-                if (!prRes.ok) throw new Error('Uploaded files, but failed to open Pull Request.');
-                const prData = await prRes.json();
-
-                prSubmitStatus.innerHTML = `
-                    <div style="padding:1rem; border:1px solid rgba(16,185,129,0.4); border-radius:8px; background:rgba(16,185,129,0.08);">
-                        <h4 style="color:var(--primary-mint); margin-bottom:0.4rem;">✅ Pull Request Created!</h4>
-                        <p style="font-size:0.9rem; color:var(--text-main);">
-                            PR #${prData.number}: <a href="${prData.html_url}" target="_blank" style="color:var(--primary-mint); font-weight:700;">${escapeHtml(prData.html_url)} ↗</a>
-                        </p>
-                        <p style="font-size:0.8rem; color:var(--text-dim); margin-top:0.35rem;">
-                            Once a maintainer applies the <code>evaluate</code> label, the GitHub Action will evaluate the paper and post the generated JSON results.
-                        </p>
-                    </div>
-                `;
-            } catch (err) {
-                prSubmitStatus.innerHTML = `<p style="color:#ef4444;">PR Submission Error: ${escapeHtml(err.message)}</p>`;
-            } finally {
-                submitPrBtn.disabled = false;
-            }
-        });
     }
 
     startScanBtn.addEventListener('click', async () => {

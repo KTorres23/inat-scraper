@@ -151,32 +151,26 @@
                     <input type="file" id="supp-file-input" accept=".xlsx,.csv,.tsv,.docx,.doc,.pdf" />
                 </div>
 
-                <!-- GitHub PR Submission Config -->
-                <div class="supplementary-upload-box" style="margin-top:0.85rem;">
+                <!-- Direct GitHub PR Submission -->
+                <div class="supplementary-upload-box" style="margin-top:0.85rem; text-align:center;">
                     <label style="display:block; margin-bottom:0.5rem;">
-                        <span class="icon">🔀</span> Submit via GitHub Pull Request (triggers GitHub Action evaluation)
+                        <span class="icon">🔀</span> Submit a Paper for Evaluation (via GitHub Pull Request)
                     </label>
-                    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap:0.6rem;">
-                        <input type="text" id="gh-repo-input" placeholder="GitHub repo (owner/repo)"
-                            style="background:#060d09; border:1px solid var(--border-card-hover); color:var(--text-main); padding:0.55rem 0.75rem; border-radius:var(--radius-sm); font-size:0.85rem;" />
-                        <input type="password" id="gh-token-input" placeholder="GitHub Token (repo/PR scope)"
-                            style="background:#060d09; border:1px solid var(--border-card-hover); color:var(--text-main); padding:0.55rem 0.75rem; border-radius:var(--radius-sm); font-size:0.85rem;" />
-                        <input type="text" id="gh-doi-input" placeholder="Optional DOI (if known)"
-                            style="background:#060d09; border:1px solid var(--border-card-hover); color:var(--text-main); padding:0.55rem 0.75rem; border-radius:var(--radius-sm); font-size:0.85rem;" />
-                    </div>
+                    <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:0.85rem;">
+                        Click below to upload your PDF (and any supplementary files) directly to <code>submissions/</code> on GitHub, then click <strong>Propose changes</strong> → <strong>Create pull request</strong>.
+                    </p>
+                    <a id="direct-gh-upload-link" href="https://github.com/KTorres23/inat-scraper/upload/main/submissions" target="_blank" rel="noopener noreferrer"
+                        class="cta-button primary" style="display:inline-flex; text-decoration:none; align-items:center; justify-content:center;">
+                        <span>Upload PDF to GitHub ↗</span>
+                    </a>
                 </div>
 
                 <div class="scan-action-row" style="display:flex; gap:0.75rem; justify-content:center; flex-wrap:wrap;">
-                    <button id="submit-pr-btn" class="cta-button primary" disabled>
-                        <span>Submit Paper via GitHub PR</span>
-                    </button>
                     <button id="start-scan-btn" class="cta-button" disabled
                         style="background:rgba(16,185,129,0.14); border:1px solid rgba(16,185,129,0.35);">
                         <span>Run Local AI Extraction</span>
                     </button>
                 </div>
-
-                <div id="pr-submit-status" class="scan-results-box hidden" style="margin-top:1rem;"></div>
 
                 <!-- Live Progress Stepper -->
                 <div id="scan-progress" class="scan-progress-box hidden">
@@ -291,7 +285,7 @@
         </div>
     </div>
 
-    <script src="./static/app.js?v=20261022_5"></script>
+    <script src="./static/app.js?v=20261022_7"></script>
 </body>
 
 </html>
