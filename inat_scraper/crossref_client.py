@@ -70,7 +70,41 @@ class CrossrefClient:
                     "abstract": abstract
                 }
         except Exception as e:
-            print(f"Error resolving DOI '{doi}': {e}")
+            print(f"Error resolving DOI '{doi}' via Crossref: {e}")
+
+        # Fallback to DataCite API (for Zenodo 10.5281, Figshare, Dryad, etc.)
+        return self._resolve_datacite(clean_doi)
+
+    def _resolve_datacite(self, clean_doi: str) -> Optional[Dict[str, Any]]:
+        url = f"https://api.datacite.org/dois/{clean_doi}"
+        try:
+            resp = self.session.get(url, timeout=10)
+            if resp.status_code != 200:
+                return None
+            attrs = resp.json().get("data", {}).get("attributes", {})
+            titles = attrs.get("titles") or []
+            title = titles[0].get("title") if titles else None
+            authors = []
+            for creator in attrs.get("creators") or []:
+                name = creator.get("name") or f"{creator.get('givenName', '')} {creator.get('familyName', '')}".strip()
+                if name:
+                    authors.append(name)
+            container = attrs.get("container") or {}
+            journal = container.get("title") or attrs.get("publisher")
+            year = attrs.get("publicationYear")
+            descriptions = attrs.get("descriptions") or []
+            abstract = descriptions[0].get("description") if descriptions else None
+            if title or authors or year:
+                return {
+                    "doi": clean_doi,
+                    "title": title or "Untitled Research Paper",
+                    "authors": authors,
+                    "journal": journal,
+                    "year": int(year) if year else None,
+                    "abstract": abstract
+                }
+        except Exception as e:
+            print(f"Error resolving DOI '{clean_doi}' via DataCite: {e}")
         return None
 
     def search_by_title(self, title: str, year: Optional[int] = None) -> Optional[Dict[str, Any]]:
