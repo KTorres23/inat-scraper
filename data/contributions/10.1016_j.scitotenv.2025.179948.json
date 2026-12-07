@@ -5,14 +5,14 @@
   "title": "iNaturalist data suggests a recent northward expansion of the upside-down jellyfish, Cassiopea",
   "year": 2025,
   "journal": "Science of The Total Environment",
-  "status": "needs_review_supplementary",
-  "source_pdf": "submissions/1-s2.0-S0048969725015888-main (1).pdf",
-  "pdf_sha256": "8157934ea349bfa5d058d557da4a80001f1afdcd81ffa9daffad7dd474ce9147",
+  "status": "verified",
+  "source_pdf": "submissions/1-s2.0-S0048969725015888-main.pdf",
+  "pdf_sha256": "d19341c67f49e8c3942d6a3db2f2db7559ed774ea92c4af81beeb7d05bba31fe",
   "replaced_entries": [
     {
       "id": "10.1016/j.scitotenv.2025.179948",
       "slug": "10.1016_j.scitotenv.2025.179948",
-      "status": "verified",
+      "status": "needs_review_supplementary",
       "reasons": [
         "id",
         "doi",
@@ -20,5 +20,102 @@
       ]
     }
   ],
-  "contributions": []
+  "contributions": [
+    {
+      "inat_user_id": 4532091,
+      "inat_username": "ksoluri",
+      "observation_id": 125671946,
+      "citation_role": "distribution_record",
+      "context_snippet": "Listed in supplementary dataset table",
+      "source": "supplementary_table"
+    },
+    {
+      "inat_user_id": 5847382,
+      "inat_username": "taarnersuaq",
+      "observation_id": 132542749,
+      "citation_role": "distribution_record",
+      "context_snippet": "Listed in supplementary dataset table",
+      "source": "supplementary_table"
+    },
+    {
+      "inat_user_id": 1632622,
+      "inat_username": "jenarricale",
+      "observation_id": 138330349,
+      "citation_role": "distribution_record",
+      "context_snippet": "Listed in supplementary dataset table",
+      "source": "supplementary_table"
+    },
+    {
+      "inat_user_id": 218112,
+      "inat_username": "stefaniadalpra",
+      "observation_id": 15806274,
+      "citation_role": "distribution_record",
+      "context_snippet": "Listed in supplementary dataset table",
+      "source": "supplementary_table"
+    },
+    {
+      "inat_user_id": 3154933,
+      "inat_username": "dbond",
+      "observation_id": 175438772,
+      "citation_role": "distribution_record",
+      "context_snippet": "Listed in supplementary dataset table",
+      "source": "supplementary_table"
+    },
+    {
+      "inat_user_id": 124129,
+      "inat_username": "herb",
+      "observation_id": 176512044,
+      "citation_role": "distribution_record",
+      "context_snippet": "Listed in supplementary dataset table",
+      "source": "supplementary_table"
+    },
+    {
+      "inat_user_id": 7026115,
+      "inat_username": "hckonen",
+      "observation_id": 178025309,
+      "citation_role": "distribution_record",
+      "context_snippet": "Listed in supplementary dataset table",
+      "source": "supplementary_table"
+    },
+    {
+      "inat_user_id": 2684416,
+      "inat_username": "amandamatthews",
+      "observation_id": 203248447,
+      "citation_role": "distribution_record",
+      "context_snippet": "Listed in supplementary dataset table",
+      "source": "supplementary_table"
+    },
+    {
+      "inat_user_id": 26610,
+      "inat_username": "anudibranchmom",
+      "observation_id": 2051875,
+      "citation_role": "distribution_record",
+      "context_snippet": "Listed in supplementary dataset table",
+      "source": "supplementary_table"
+    },
+    {
+      "inat_user_id": 6346197,
+      "inat_username": "oliver_g_jones",
+      "observation_id": 206467995,
+      "citation_role": "distribution_record",
+      "context_snippet": "Listed in supplementary dataset table",
+      "source": "supplementary_table"
+    },
+    {
+      "inat_user_id": 6244684,
+      "inat_username": "laulogan",
+      "observation_id": 217761074,
+      "citation_role": "distribution_record",
+      "context_snippet": "Listed in supplementary dataset table",
+      "source": "supplementary_table"
+    },
+    {
+      "inat_user_id": 4826195,
+      "inat_username": "tamu",
+      "observation_id": null,
+      "citation_role": "acknowledged_contributor",
+      "context_snippet": "Listed as observer in supplementary table",
+      "source": "acknowledgments"
+    }
+  ]
 }
