@@ -1,0 +1,241 @@
+{
+  "paper_id": "10.1016/j.scitotenv.2025.179948",
+  "paper_slug": "10.1016_j.scitotenv.2025.179948",
+  "doi": "10.1016/j.scitotenv.2025.179948",
+  "title": "iNaturalist data suggests a recent northward expansion of the upside-down jellyfish, Cassiopea",
+  "year": 2025,
+  "journal": "Science of The Total Environment",
+  "status": "verified",
+  "diagnostics": {
+    "step_1_docling": {
+      "name": "1. IBM Docling Layout & Text Extraction",
+      "status": "success",
+      "page_count": 12,
+      "total_text_chars": 72039,
+      "header_preview": "<!-- image -->\n\n## Contents lists available at ScienceDirect\n\n## Science of the Total Environment\n\n[journal homepage: www.elsevier.com/locate/scitotenv](https://www.elsevier.com/locate/scitotenv)\n\n<!-- image -->\n\n## iNaturalist data suggests a recent northward expansion of the upside-down jellyfish, Cassiopea\n\n<!-- image -->\n\n<!-- image -->\n\nMyles A. Wagner a,* , Ziyu Wang a , Colin J. Anthony b,c , Edgardo A. Rivera a , Marie E. Strader a\n\n- a Department of Biology, Texas A&amp;M University, College Station, TX 77840, United States of America\n- b Marine Laboratory, University of Guam, Mangilao 96923, Guam\n- c Department of Integrated Biosciences, Graduate School of Frontier Sciences, The University of Tokyo, Kashiwa, Chiba 277-8562, Japan\n\n<!-- image -->\n\n## H I G H L I G H T S\n\n## G R A P H I C A L A B S T R A C T\n\n- Cassiopea has recently expanded its range northward in Florida.\n- The range expansion correlates with reduced cold events and warming temperatures.\n- Northern populations have phenotypic differences from southern populations.\n- Presence across diverse coastal habitats suggests broad environmental tolerance.\n- Demonstrates the value of community science for monitoring marine ecosystem changes\n\n## A R T I C L E I N F O\n\nEditor: Olga Pantos\n\n<!-- image -->\n\n## A B S T R A C T\n\nTropicalization, the poleward expansion of tropical species into warming subtropical and t",
+      "detected_header_doi": "10.1016/j.scitotenv.2025.179948",
+      "tables_count": 1,
+      "tables_preview": [
+        "| Habitat      |   # Observed |\n|--------------|--------------|\n| Sandy beach  |          286 |\n| Wetland      |          235 |\n| Dock         |          225 |\n| Mangrove     |          132 |\n| Estuary      |          123 |\n| Channel      |           79 |\n| Seagrass Bed |           76 |\n| Reef         |           71 |\n| Lagoon       |           48 |"
+      ],
+      "quick_regex_observation_ids": [],
+      "acknowledgments_found": true,
+      "acknowledgments_preview": "## Acknowledgements\n\nFirst, we would like to thank the many community scientists that contributed observations of organisms to iNaturalist allowing for our study and studies like it to occur. We would like to thank and acknowledge Steve and Laura Schuetz for allowing us to monitor tem­ perature from their private property, Carly Lo for perspective and feedback on data analysis, and Tianyang Chen for their consultation on the Mangrove GIS map. Thanks to other members of the Strader Lab, Stephanie Hendricks, Mikayla Clark, and Amy Tan for their feedback throughout the writing process. Thank you ",
+      "materials_examined_found": true,
+      "materials_examined_preview": "## 2. Methods\n"
+    },
+    "step_2_supplementary": {
+      "name": "2. Supplementary Material & External Repositories",
+      "status": "success",
+      "files_parsed": [],
+      "detected_external_links": [],
+      "observations_from_supp": [],
+      "contributors_from_supp": []
+    },
+    "step_3_llm": {
+      "name": "3. Local Qwen 2.5 Structured Reasoning (Ollama)",
+      "status": "success",
+      "model": "qwen2.5:7b",
+      "raw_output": {
+        "doi": "10.1016/j.scitotenv.2025.179948",
+        "title": "iNaturalist data suggests a recent northward expansion of the upside-down jellyfish, Cassiopea",
+        "authors": [
+          "Myles A. Wagner",
+          "Ziyu Wang",
+          "Colin J. Anthony",
+          "Edgardo A. Rivera",
+          "Marie E. Strader"
+        ],
+        "journal": "Science of the Total Environment",
+        "year": 2025,
+        "observations": [
+          {
+            "id": 1276,
+            "url": "https://www.inaturalist.org/observations/1276"
+          }
+        ],
+        "contributors": [
+          {
+            "username": "steve and laura schuetz",
+            "context": "Credited in paper text",
+            "role": "acknowledged_contributor"
+          },
+          {
+            "username": "carly lo",
+            "context": "Credited in paper text",
+            "role": "acknowledged_contributor"
+          },
+          {
+            "username": "tianyang chen",
+            "context": "Credited in paper text",
+            "role": "acknowledged_contributor"
+          },
+          {
+            "username": "stephanie hendricks",
+            "context": "Credited in paper text",
+            "role": "acknowledged_contributor"
+          },
+          {
+            "username": "mikayla clark",
+            "context": "Credited in paper text",
+            "role": "acknowledged_contributor"
+          },
+          {
+            "username": "amy tan",
+            "context": "Credited in paper text",
+            "role": "acknowledged_contributor"
+          },
+          {
+            "username": "aki ohdera",
+            "context": "Credited in paper text",
+            "role": "acknowledged_contributor"
+          },
+          {
+            "username": "cheryl ames",
+            "context": "Credited in paper text",
+            "role": "acknowledged_contributor"
+          },
+          {
+            "username": "andre morandini",
+            "context": "Credited in paper text",
+            "role": "acknowledged_contributor"
+          }
+        ],
+        "supplementary_references": [
+          "https://github.com/Myles-wagner/Cassiopea_iNaturalist.git"
+        ]
+      },
+      "candidate_observations": [
+        {
+          "id": 1276,
+          "url": "https://www.inaturalist.org/observations/1276"
+        }
+      ],
+      "candidate_contributors": [
+        {
+          "username": "steve and laura schuetz",
+          "context": "Credited in paper text",
+          "role": "acknowledged_contributor"
+        },
+        {
+          "username": "carly lo",
+          "context": "Credited in paper text",
+          "role": "acknowledged_contributor"
+        },
+        {
+          "username": "tianyang chen",
+          "context": "Credited in paper text",
+          "role": "acknowledged_contributor"
+        },
+        {
+          "username": "stephanie hendricks",
+          "context": "Credited in paper text",
+          "role": "acknowledged_contributor"
+        },
+        {
+          "username": "mikayla clark",
+          "context": "Credited in paper text",
+          "role": "acknowledged_contributor"
+        },
+        {
+          "username": "amy tan",
+          "context": "Credited in paper text",
+          "role": "acknowledged_contributor"
+        },
+        {
+          "username": "aki ohdera",
+          "context": "Credited in paper text",
+          "role": "acknowledged_contributor"
+        },
+        {
+          "username": "cheryl ames",
+          "context": "Credited in paper text",
+          "role": "acknowledged_contributor"
+        },
+        {
+          "username": "andre morandini",
+          "context": "Credited in paper text",
+          "role": "acknowledged_contributor"
+        }
+      ],
+      "llm_doi": "10.1016/j.scitotenv.2025.179948",
+      "llm_title": "iNaturalist data suggests a recent northward expansion of the upside-down jellyfish, Cassiopea"
+    },
+    "step_4_crossref": {
+      "name": "4. DOI & Academic Metadata Resolution (Crossref)",
+      "status": "success",
+      "header_doi": "10.1016/j.scitotenv.2025.179948",
+      "llm_doi": "10.1016/j.scitotenv.2025.179948",
+      "selected_doi": "10.1016/j.scitotenv.2025.179948",
+      "doi_source": "Header (First Page - Priority)",
+      "crossref_resolved": true,
+      "title": "iNaturalist data suggests a recent northward expansion of the upside-down jellyfish, Cassiopea",
+      "authors": [
+        "Myles A. Wagner",
+        "Ziyu Wang",
+        "Colin J. Anthony",
+        "Edgardo A. Rivera",
+        "Marie E. Strader"
+      ],
+      "journal": "Science of The Total Environment",
+      "year": 2025,
+      "doi_url": "https://doi.org/10.1016/j.scitotenv.2025.179948"
+    },
+    "step_5_inat_ground_truth": {
+      "name": "5. iNaturalist API Ground Truth Verification",
+      "status": "success",
+      "total_candidate_obs": 1,
+      "verified_observations": [
+        {
+          "id": 1276,
+          "taxon": "Callicarpa americana",
+          "common_name": "American beautyberry",
+          "observer": "tgaw",
+          "photo_url": "https://static.inaturalist.org/photos/1498/medium.jpg",
+          "quality_grade": "research"
+        }
+      ],
+      "rejected_observation_ids": [],
+      "candidate_usernames_checked": [
+        "steve and laura schuetz",
+        "tianyang chen",
+        "andre morandini",
+        "aki ohdera",
+        "amy tan",
+        "mikayla clark",
+        "carly lo",
+        "stephanie hendricks",
+        "cheryl ames"
+      ],
+      "verified_usernames": [
+        "tgaw"
+      ],
+      "rejected_usernames": [
+        "steve and laura schuetz",
+        "tianyang chen",
+        "andre morandini",
+        "aki ohdera",
+        "amy tan",
+        "mikayla clark",
+        "carly lo",
+        "stephanie hendricks",
+        "cheryl ames"
+      ]
+    },
+    "step_6_curated_citations": {
+      "name": "6. Curated Citations & Database Ingestion",
+      "status": "success",
+      "total_citations": 1,
+      "citations": [
+        {
+          "contributor": "tgaw",
+          "observation_id": 1276,
+          "role": "distribution_record",
+          "context": "Cited in paper",
+          "source": "main_paper"
+        }
+      ],
+      "saved_to_db": true
+    }
+  }
+}

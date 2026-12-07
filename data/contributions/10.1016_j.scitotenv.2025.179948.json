@@ -1,0 +1,19 @@
+{
+  "paper_id": "10.1016/j.scitotenv.2025.179948",
+  "paper_slug": "10.1016_j.scitotenv.2025.179948",
+  "doi": "10.1016/j.scitotenv.2025.179948",
+  "title": "iNaturalist data suggests a recent northward expansion of the upside-down jellyfish, Cassiopea",
+  "year": 2025,
+  "journal": "Science of The Total Environment",
+  "status": "verified",
+  "contributions": [
+    {
+      "inat_user_id": 170,
+      "inat_username": "tgaw",
+      "observation_id": 1276,
+      "citation_role": "distribution_record",
+      "context_snippet": "Cited in paper",
+      "source": "main_paper"
+    }
+  ]
+}
