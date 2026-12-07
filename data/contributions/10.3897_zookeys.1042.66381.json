@@ -1,0 +1,83 @@
+{
+  "paper_id": "10.3897/zookeys.1042.66381",
+  "paper_slug": "10.3897_zookeys.1042.66381",
+  "doi": "10.3897/zookeys.1042.66381",
+  "title": "The true colours of the Formidable Pygmy Grasshopper (Notocerus formidabilis Günther, 1974) from the Sava region (Madagascar)",
+  "year": 2021,
+  "journal": "ZooKeys",
+  "status": "verified",
+  "contributions": [
+    {
+      "inat_user_id": 2435289,
+      "inat_username": "ehbidault",
+      "observation_id": 37580891,
+      "citation_role": "distribution_record",
+      "context_snippet": "Direct observation citation in paper text or embedded hyperlink",
+      "source": "main_paper"
+    },
+    {
+      "inat_user_id": 771467,
+      "inat_username": "skejo",
+      "observation_id": 39066871,
+      "citation_role": "distribution_record",
+      "context_snippet": "Direct observation citation in paper text or embedded hyperlink",
+      "source": "main_paper"
+    },
+    {
+      "inat_user_id": 1167568,
+      "inat_username": "tuenf",
+      "observation_id": 53256082,
+      "citation_role": "distribution_record",
+      "context_snippet": "Direct observation citation in paper text or embedded hyperlink",
+      "source": "main_paper"
+    },
+    {
+      "inat_user_id": 1822183,
+      "inat_username": "angelomg",
+      "observation_id": 67190643,
+      "citation_role": "distribution_record",
+      "context_snippet": "Direct observation citation in paper text or embedded hyperlink",
+      "source": "main_paper"
+    },
+    {
+      "inat_user_id": 462158,
+      "inat_username": "c_hutton",
+      "observation_id": 68927516,
+      "citation_role": "distribution_record",
+      "context_snippet": "Direct observation citation in paper text or embedded hyperlink",
+      "source": "main_paper"
+    },
+    {
+      "inat_user_id": 3709,
+      "inat_username": "marojejy",
+      "observation_id": 69807072,
+      "citation_role": "distribution_record",
+      "context_snippet": "Direct observation citation in paper text or embedded hyperlink",
+      "source": "main_paper"
+    },
+    {
+      "inat_user_id": 3709,
+      "inat_username": "marojejy",
+      "observation_id": 69859528,
+      "citation_role": "distribution_record",
+      "context_snippet": "Direct observation citation in paper text or embedded hyperlink",
+      "source": "main_paper"
+    },
+    {
+      "inat_user_id": 3709,
+      "inat_username": "marojejy",
+      "observation_id": 70139087,
+      "citation_role": "distribution_record",
+      "context_snippet": "Direct observation citation in paper text or embedded hyperlink",
+      "source": "main_paper"
+    },
+    {
+      "inat_user_id": 3709,
+      "inat_username": "marojejy",
+      "observation_id": 70243152,
+      "citation_role": "distribution_record",
+      "context_snippet": "Direct observation citation in paper text or embedded hyperlink",
+      "source": "main_paper"
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+name: Evaluate Submitted Paper
+
+on:
+  pull_request_target:
+    types: [labeled]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  evaluate:
+    # Security safeguard: only run on the self-hosted runner when a maintainer
+    # explicitly applies the 'evaluate' label to the PR.
+    if: github.event.label.name == 'evaluate'
+    runs-on: self-hosted
+
+    steps:
+      - name: Checkout trusted main branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.ref }}
+
+      - name: Fetch only submitted files from PR (never PR code)
+        shell: powershell
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          New-Item -ItemType Directory -Force -Path submissions | Out-Null
+          git fetch origin "pull/$env:PR_NUMBER/head:pr-$env:PR_NUMBER"
+          git checkout "pr-$env:PR_NUMBER" -- submissions/
+
+      - name: Run iNat evaluation pipeline
+        shell: powershell
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          $doiArg = @()
+          if ($env:PR_BODY -match 'Submitted DOI:\s*`([^`]+)`') {
+            $doiArg = @('--doi', $Matches[1])
+          }
+          $pdfs = Get-ChildItem -Path submissions -Filter *.pdf -Recurse -ErrorAction SilentlyContinue
+          foreach ($pdf in $pdfs) {
+            python -m inat_scraper.cli scan $pdf.FullName @doiArg
+          }
+
+      - name: Upload generated JSON artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: evaluated-paper-jsons-pr-${{ github.event.pull_request.number }}
+          path: |
+            data/index.json
+            data/papers/*.json
+            data/contributions/*.json
+
+      - name: Commit generated JSONs if PR is from same repository
+        if: github.event.pull_request.head.repo.full_name == github.repository
+        shell: powershell
+        env:
+          PR_BRANCH: ${{ github.event.pull_request.head.ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin $env:PR_BRANCH
+          git checkout $env:PR_BRANCH
+          git add data/index.json data/papers/ data/contributions/
+          if (git status --porcelain data/) {
+            git commit -m "chore: add evaluated paper and contribution JSONs"
+            git push origin $env:PR_BRANCH
+          }
+
+      - name: Label PR and comment evaluation summary
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const path = require('path');
+            const contribDir = 'data/contributions';
+            const labelsToAdd = new Set();
+            let summary = '### 🌿 iNat Paper Evaluation Results\n\n';
+            if (fs.existsSync(contribDir)) {
+              const files = fs.readdirSync(contribDir).filter(f => f.endsWith('.json'));
+              for (const file of files) {
+                const data = JSON.parse(fs.readFileSync(path.join(contribDir, file), 'utf8'));
+                if (data.status) labelsToAdd.add(data.status);
+                let note = '';
+                if (data.status === 'needs_doi_input') note = ' — ⚠️ **Action needed:** DOI not found; please supply DOI/article metadata.';
+                else if (data.status === 'needs_review_supplementary') note = ' — 📎 **Needs review:** No citizen scientists credited, but unanalyzed supplementary material was detected.';
+                else if (data.status === 'inat_usage_only') note = ' — 🌿 **iNat usage only:** No individual citizen scientists credited.';
+                summary += `- **${data.title}** (${data.year || 'N/A'}) — Status: \`${data.status}\` | Contributions: ${data.contributions.length}${note}\n`;
+              }
+            } else {
+              summary += 'No contribution JSONs were generated.\n';
+            }
+
+            if (labelsToAdd.size > 0) {
+              await github.rest.issues.addLabels({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                labels: Array.from(labelsToAdd)
+              });
+            }
+
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: summary
+            });

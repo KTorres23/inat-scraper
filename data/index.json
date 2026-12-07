@@ -1,0 +1,13 @@
+{
+  "years": [
+    "2021"
+  ],
+  "year_files": {
+    "2021": "data/papers/2021.json"
+  },
+  "total_papers": 1,
+  "total_observations": 9,
+  "status_counts": {
+    "verified": 1
+  }
+}
