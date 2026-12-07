@@ -1,14 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>iNat in Science | Citizen Science Citation Showcase</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/static/index.css?v=20261022_2">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./static/index.css?v=20261022_2">
 </head>
+
 <body>
     <!-- Top Navigation -->
     <header class="navbar">
@@ -16,8 +20,8 @@
             <div class="brand">
                 <div class="brand-logo">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                        <path d="M12 2C8 7 4 12 12 22C20 12 16 7 12 2Z" fill="#10b981"/>
-                        <circle cx="12" cy="11" r="3" fill="#042f1f"/>
+                        <path d="M12 2C8 7 4 12 12 22C20 12 16 7 12 2Z" fill="#10b981" />
+                        <circle cx="12" cy="11" r="3" fill="#042f1f" />
                     </svg>
                 </div>
                 <div class="brand-text">
@@ -46,9 +50,11 @@
         <!-- Hero Section -->
         <section class="hero-banner">
             <div class="hero-badge">🌿 Empowering Citizen Scientists</div>
-            <h1 class="hero-headline">See How Your Observations Power <span class="gradient-text">Scientific Discovery</span></h1>
+            <h1 class="hero-headline">See How Your Observations Power <span class="gradient-text">Scientific
+                    Discovery</span></h1>
             <p class="hero-subtext">
-                Every year, thousands of peer-reviewed papers use iNaturalist observations for taxonomy, range extensions, and ecology. Discover where your citizen science has made an impact.
+                Every year, thousands of peer-reviewed papers use iNaturalist observations for taxonomy, range
+                extensions, and ecology. Discover where your citizen science has made an impact.
             </p>
         </section>
 
@@ -57,10 +63,15 @@
             <div class="search-card">
                 <form id="user-search-form" class="search-box">
                     <span class="at-symbol">@</span>
-                    <input type="text" id="username-input" placeholder="Enter iNat @username, numeric user ID, or observation ID..." required autocomplete="off" />
+                    <input type="text" id="username-input"
+                        placeholder="Enter iNat @username, numeric user ID, or observation ID..." required
+                        autocomplete="off" />
                     <button type="submit" class="cta-button">
                         <span>Search Impact</span>
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
                     </button>
                 </form>
                 <div class="popular-suggestions">
@@ -86,17 +97,20 @@
                     <p>Scientific publications citing iNaturalist observations and contributors</p>
                 </div>
                 <div class="search-filter-box" style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
-                    <select id="paper-year-filter" style="background:#060d09; border:1px solid var(--border-card-hover); color:var(--text-main); padding:0.55rem 0.75rem; border-radius:var(--radius-sm); font-size:0.85rem;">
+                    <select id="paper-year-filter"
+                        style="background:#060d09; border:1px solid var(--border-card-hover); color:var(--text-main); padding:0.55rem 0.75rem; border-radius:var(--radius-sm); font-size:0.85rem;">
                         <option value="">All Years</option>
                     </select>
-                    <select id="paper-status-filter" style="background:#060d09; border:1px solid var(--border-card-hover); color:var(--text-main); padding:0.55rem 0.75rem; border-radius:var(--radius-sm); font-size:0.85rem;">
+                    <select id="paper-status-filter"
+                        style="background:#060d09; border:1px solid var(--border-card-hover); color:var(--text-main); padding:0.55rem 0.75rem; border-radius:var(--radius-sm); font-size:0.85rem;">
                         <option value="">All Statuses</option>
                         <option value="verified">Verified Contributions</option>
                         <option value="inat_usage_only">iNat Usage Only</option>
                         <option value="needs_review_supplementary">Needs Review (Supplementary)</option>
                         <option value="needs_doi_input">Needs DOI Input</option>
                     </select>
-                    <input type="text" id="paper-filter-input" placeholder="Filter by title, journal, author, or DOI..." />
+                    <input type="text" id="paper-filter-input"
+                        placeholder="Filter by title, journal, author, or DOI..." />
                 </div>
             </div>
 
@@ -110,7 +124,8 @@
             <div class="scanner-container">
                 <div class="scanner-header">
                     <h2>Scan a Research Paper PDF</h2>
-                    <p>Powered by local <strong>IBM Docling</strong> layout parser + <strong>Qwen 2.5 (RTX 4060 Ti)</strong> + iNaturalist API validation</p>
+                    <p>Powered by local <strong>IBM Docling</strong> layout parser + <strong>Qwen 2.5 (RTX 4060
+                            Ti)</strong> + iNaturalist API validation</p>
                 </div>
 
                 <div class="upload-dropzone" id="dropzone">
@@ -142,9 +157,12 @@
                         <span class="icon">🔀</span> Submit via GitHub Pull Request (triggers GitHub Action evaluation)
                     </label>
                     <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap:0.6rem;">
-                        <input type="text" id="gh-repo-input" placeholder="GitHub repo (owner/repo)" style="background:#060d09; border:1px solid var(--border-card-hover); color:var(--text-main); padding:0.55rem 0.75rem; border-radius:var(--radius-sm); font-size:0.85rem;" />
-                        <input type="password" id="gh-token-input" placeholder="GitHub Token (repo/PR scope)" style="background:#060d09; border:1px solid var(--border-card-hover); color:var(--text-main); padding:0.55rem 0.75rem; border-radius:var(--radius-sm); font-size:0.85rem;" />
-                        <input type="text" id="gh-doi-input" placeholder="Optional DOI (if known)" style="background:#060d09; border:1px solid var(--border-card-hover); color:var(--text-main); padding:0.55rem 0.75rem; border-radius:var(--radius-sm); font-size:0.85rem;" />
+                        <input type="text" id="gh-repo-input" placeholder="GitHub repo (owner/repo)"
+                            style="background:#060d09; border:1px solid var(--border-card-hover); color:var(--text-main); padding:0.55rem 0.75rem; border-radius:var(--radius-sm); font-size:0.85rem;" />
+                        <input type="password" id="gh-token-input" placeholder="GitHub Token (repo/PR scope)"
+                            style="background:#060d09; border:1px solid var(--border-card-hover); color:var(--text-main); padding:0.55rem 0.75rem; border-radius:var(--radius-sm); font-size:0.85rem;" />
+                        <input type="text" id="gh-doi-input" placeholder="Optional DOI (if known)"
+                            style="background:#060d09; border:1px solid var(--border-card-hover); color:var(--text-main); padding:0.55rem 0.75rem; border-radius:var(--radius-sm); font-size:0.85rem;" />
                     </div>
                 </div>
 
@@ -152,7 +170,8 @@
                     <button id="submit-pr-btn" class="cta-button primary" disabled>
                         <span>Submit Paper via GitHub PR</span>
                     </button>
-                    <button id="start-scan-btn" class="cta-button" disabled style="background:rgba(16,185,129,0.14); border:1px solid rgba(16,185,129,0.35);">
+                    <button id="start-scan-btn" class="cta-button" disabled
+                        style="background:rgba(16,185,129,0.14); border:1px solid rgba(16,185,129,0.35);">
                         <span>Run Local AI Extraction</span>
                     </button>
                 </div>
@@ -185,11 +204,14 @@
             <div class="section-header">
                 <div>
                     <h2>🔬 Pipeline Stage Diagnostics & Human Review</h2>
-                    <p>Inspect stage-by-step Docling layout, Qwen 2.5 reasoning traces, DOI resolution, and iNat zero-hallucination verification.</p>
+                    <p>Inspect stage-by-step Docling layout, Qwen 2.5 reasoning traces, DOI resolution, and iNat
+                        zero-hallucination verification.</p>
                 </div>
                 <div style="display:flex; gap:0.6rem; align-items:center; flex-wrap:wrap;">
-                    <label style="font-size:0.85rem; color:var(--text-muted); font-weight:600;">Select Paper to Review:</label>
-                    <select id="diag-paper-select" style="background:#060d09; border:1px solid var(--border-card-hover); color:var(--text-main); padding:0.55rem 0.9rem; border-radius:var(--radius-sm); font-size:0.85rem; font-weight:600; cursor:pointer;">
+                    <label style="font-size:0.85rem; color:var(--text-muted); font-weight:600;">Select Paper to
+                        Review:</label>
+                    <select id="diag-paper-select"
+                        style="background:#060d09; border:1px solid var(--border-card-hover); color:var(--text-main); padding:0.55rem 0.9rem; border-radius:var(--radius-sm); font-size:0.85rem; font-weight:600; cursor:pointer;">
                         <option value="">Loading indexed papers...</option>
                     </select>
                 </div>
@@ -204,31 +226,36 @@
         <section id="tab-about" class="tab-pane">
             <div class="about-card">
                 <h2>Architecture & How It Works</h2>
-                <p>Most citation parsers fail on academic papers due to multi-column reading orders, hyphenated URLs, and tabular data. This tool solves that using a modern local AI pipeline:</p>
+                <p>Most citation parsers fail on academic papers due to multi-column reading orders, hyphenated URLs,
+                    and tabular data. This tool solves that using a modern local AI pipeline:</p>
 
                 <div class="tech-grid">
                     <div class="tech-card">
                         <div class="tech-icon">🧠</div>
                         <h3>IBM Docling</h3>
-                        <p>Open-source deep layout model that reconstructs the paper DOM, untangling two-column layouts and extracting multi-page tables as clean Markdown.</p>
+                        <p>Open-source deep layout model that reconstructs the paper DOM, untangling two-column layouts
+                            and extracting multi-page tables as clean Markdown.</p>
                     </div>
 
                     <div class="tech-card">
                         <div class="tech-icon">⚡</div>
                         <h3>Qwen 2.5 on RTX 4060 Ti</h3>
-                        <p>Runs locally via Ollama with 16GB VRAM acceleration. Reads acknowledgments and figure captions to extract observation IDs and contributor attributions into JSON schema.</p>
+                        <p>Runs locally via Ollama with 16GB VRAM acceleration. Reads acknowledgments and figure
+                            captions to extract observation IDs and contributor attributions into JSON schema.</p>
                     </div>
 
                     <div class="tech-card">
                         <div class="tech-icon">📊</div>
                         <h3>Supplementary Table Engine</h3>
-                        <p>Scans linked or provided spreadsheets (.xlsx, .csv) to pull hundreds of voucher IDs that are rarely mentioned in the main paper body.</p>
+                        <p>Scans linked or provided spreadsheets (.xlsx, .csv) to pull hundreds of voucher IDs that are
+                            rarely mentioned in the main paper body.</p>
                     </div>
 
                     <div class="tech-card">
                         <div class="tech-icon">🌿</div>
                         <h3>iNaturalist API Ground Truth</h3>
-                        <p>Every single candidate ID or username is verified against the official iNaturalist v1 API. Invalid mentions are filtered out, ensuring <strong>zero hallucinations</strong>.</p>
+                        <p>Every single candidate ID or username is verified against the official iNaturalist v1 API.
+                            Invalid mentions are filtered out, ensuring <strong>zero hallucinations</strong>.</p>
                     </div>
                 </div>
             </div>
@@ -264,6 +291,7 @@
         </div>
     </div>
 
-    <script src="/static/app.js?v=20261022_3"></script>
+    <script src="./static/app.js?v=20261022_4"></script>
 </body>
+
 </html>

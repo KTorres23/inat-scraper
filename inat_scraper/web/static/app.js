@@ -64,7 +64,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     async function loadStaticJsonStore() {
         try {
-            const idxRes = await fetch('/data/index.json');
+            const idxRes = await fetch('./data/index.json');
             if (!idxRes.ok) return;
             staticDataIndex = await idxRes.json();
 
@@ -72,7 +72,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const yearArrays = await Promise.all(
                 yearFiles.map(async (relPath) => {
                     try {
-                        const r = await fetch(`/${relPath.replace(/^\/+/, '')}`);
+                        const r = await fetch(`./${relPath.replace(/^\/+/, '')}`);
                         return r.ok ? await r.json() : [];
                     } catch {
                         return [];
@@ -85,7 +85,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 staticPapers.map(async (p) => {
                     if (!p.contributions_file) return;
                     try {
-                        const r = await fetch(`/${p.contributions_file.replace(/^\/+/, '')}`);
+                        const r = await fetch(`./${p.contributions_file.replace(/^\/+/, '')}`);
                         if (r.ok) {
                             const cData = await r.json();
                             staticContributionsBySlug[p.slug || p.id] = cData;
@@ -130,7 +130,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const res = await fetch('/api/papers');
             if (!res.ok) throw new Error('Could not fetch papers list');
             const papers = await res.json();
-            
+
             if (!papers || papers.length === 0) {
                 diagPaperSelect.innerHTML = `<option value="">No papers indexed yet</option>`;
                 tabDiagContent.innerHTML = `<div class="diag-container"><p style="text-align:center; color:var(--text-dim);">No papers indexed yet. Scan a paper first to view its stage trace.</p></div>`;
@@ -308,7 +308,7 @@ document.addEventListener('DOMContentLoaded', () => {
         currentBadgeUsername = data.username;
         const avatarUrl = data.icon_url || 'https://www.inaturalist.org/assets/icon-user.png';
         const displayName = data.name ? `${data.name}` : `@${data.username}`;
-        
+
         let obsCardsHtml = '';
         if (data.observations && data.observations.length > 0) {
             obsCardsHtml = data.observations.map(obs => `
@@ -551,7 +551,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     const res = await fetch(`/api/papers/${paperId}`);
                     if (!res.ok) throw new Error('Stage diagnostics require the local FastAPI backend.');
                     const paper = await res.json();
-                    
+
                     diagModalContent.innerHTML = `
                         <div style="margin-bottom:1rem;">
                             <h2 style="font-family:var(--font-heading); font-size:1.35rem; color:var(--primary-mint); margin-bottom:0.3rem;">
@@ -601,7 +601,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 7. PDF Scanner & GitHub PR Submission Drag & Drop
     dropzone.addEventListener('click', () => pdfFileInput.click());
-    
+
     ['dragenter', 'dragover'].forEach(eventName => {
         dropzone.addEventListener(eventName, (e) => {
             e.preventDefault();
@@ -788,7 +788,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Animated progress steps
         updateStepper(1, 'Docling converting PDF layout, tables & captions...');
-        
+
         const formData = new FormData();
         formData.append('pdf', pdfFile);
         if (suppFile) {
@@ -817,7 +817,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const data = await res.json();
             progressBarFill.style.width = '100%';
             scanLog.textContent = `Scan complete! Found ${data.citations_count} citations across ${data.contributors_count} contributors.`;
-            
+
             renderScanResults(data);
             fetchGlobalStats();
             loadPapers();
