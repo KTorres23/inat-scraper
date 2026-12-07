@@ -1,13 +1,16 @@
 {
   "years": [
+    "unknown",
     "2021"
   ],
   "year_files": {
+    "unknown": "data/papers/unknown.json",
     "2021": "data/papers/2021.json"
   },
-  "total_papers": 1,
+  "total_papers": 2,
   "total_observations": 9,
   "status_counts": {
+    "needs_doi_input": 1,
     "verified": 1
   }
 }
