@@ -3,6 +3,12 @@ name: Evaluate Submitted Paper
 on:
   pull_request_target:
     types: [labeled]
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: 'Pull Request number to evaluate (e.g. 2)'
+        required: true
+        type: string
 
 permissions:
   contents: write
@@ -10,42 +16,42 @@ permissions:
 
 jobs:
   evaluate:
-    # Security safeguard: only run on the self-hosted runner when a maintainer
-    # explicitly applies the 'evaluate' label to the PR.
-    if: github.event.label.name == 'evaluate'
+    # Security safeguard: only run when a maintainer applies the 'evaluate' label
+    # or manually dispatches the workflow (Write+ permissions required).
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request_target' && github.event.label.name == 'evaluate')
     runs-on: self-hosted
 
     steps:
       - name: Checkout trusted main branch
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.base.ref }}
+          ref: ${{ github.event.pull_request.base.ref || 'main' }}
 
-      - name: Fetch only PR-added files in submissions/ (never PR code)
-        shell: powershell
-        env:
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-        run: |
-          New-Item -ItemType Directory -Force -Path submissions | Out-Null
-          git fetch --force origin "pull/$env:PR_NUMBER/head:pr-$env:PR_NUMBER"
-          $changedFiles = git diff --name-only --diff-filter=AM HEAD "pr-$env:PR_NUMBER" -- "submissions/"
-          $changedPdfs = @()
-          foreach ($file in $changedFiles) {
-            if (-not $file) { continue }
-            git checkout "pr-$env:PR_NUMBER" -- "$file"
-            if ($file -match '\.pdf$') {
-              $changedPdfs += $file
-            }
-          }
-          $changedPdfs | Out-File -FilePath pr_pdfs.txt -Encoding utf8
-
-      - name: Extract optional DOI from PR body or comments
-        id: pr_doi
+      - name: Resolve PR metadata and optional DOI
+        id: pr_meta
         uses: actions/github-script@v7
+        env:
+          INPUT_PR_NUMBER: ${{ inputs.pr_number }}
         with:
           script: |
+            let pr;
+            if (context.eventName === 'pull_request_target') {
+              pr = context.payload.pull_request;
+            } else {
+              const prNum = Number((process.env.INPUT_PR_NUMBER || '').trim());
+              if (!prNum) {
+                throw new Error('Missing valid pr_number input.');
+              }
+              const { data } = await github.rest.pulls.get({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                pull_number: prNum
+              });
+              pr = data;
+            }
+
             const doiRegex = /10\.\d{4,9}\/[-._;()/:A-Za-z0-9]+/;
-            const body = context.payload.pull_request.body || '';
+            const body = pr.body || '';
             let foundDoi = '';
             const explicitBody = body.match(/Submitted DOI:\s*`?(?:https?:\/\/doi\.org\/)?(10\.\d{4,9}\/[^\s`'"\)]+)`?/i);
             if (explicitBody) {
@@ -54,7 +60,7 @@ jobs:
               const { data: comments } = await github.rest.issues.listComments({
                 owner: context.repo.owner,
                 repo: context.repo.repo,
-                issue_number: context.issue.number,
+                issue_number: pr.number,
                 per_page: 50
               });
               for (const c of comments.reverse()) {
@@ -70,12 +76,41 @@ jobs:
                 if (m) foundDoi = m[0].replace(/[.,;)\]]+$/, '');
               }
             }
+
+            const sameRepo = Boolean(pr.head && pr.head.repo && pr.head.repo.full_name === `${context.repo.owner}/${context.repo.repo}`);
+            core.setOutput('pr_number', String(pr.number));
+            core.setOutput('head_ref', pr.head ? pr.head.ref : '');
+            core.setOutput('same_repo', sameRepo ? 'true' : 'false');
             core.setOutput('doi', foundDoi);
+
+      - name: Fetch only PR-added files in submissions/ (never PR code)
+        shell: powershell
+        env:
+          PR_NUMBER: ${{ steps.pr_meta.outputs.pr_number }}
+        run: |
+          New-Item -ItemType Directory -Force -Path submissions | Out-Null
+          git fetch --force origin "pull/$env:PR_NUMBER/head:pr-$env:PR_NUMBER"
+          $changedFiles = git diff --name-only --diff-filter=AM HEAD "pr-$env:PR_NUMBER" -- "submissions/"
+          $changedPdfs = @()
+          foreach ($file in $changedFiles) {
+            if (-not $file) { continue }
+            if ($file -notmatch '^submissions/.+\.(pdf|xlsx|csv|tsv|docx|doc)$') { continue }
+            git checkout "pr-$env:PR_NUMBER" -- "$file"
+            $item = Get-Item -LiteralPath $file -ErrorAction SilentlyContinue
+            if (-not $item -or $item.Attributes.HasFlag([IO.FileAttributes]::ReparsePoint)) {
+              Remove-Item -LiteralPath $file -Force -ErrorAction SilentlyContinue
+              continue
+            }
+            if ($file -match '\.pdf$') {
+              $changedPdfs += $file
+            }
+          }
+          $changedPdfs | Out-File -FilePath pr_pdfs.txt -Encoding utf8
 
       - name: Run iNat evaluation pipeline on PR-added PDFs only
         shell: powershell
         env:
-          PR_DOI: ${{ steps.pr_doi.outputs.doi }}
+          PR_DOI: ${{ steps.pr_meta.outputs.doi }}
         run: |
           $doiArg = @()
           if ($env:PR_DOI) {
@@ -92,7 +127,7 @@ jobs:
       - name: Upload generated JSON artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: evaluated-paper-jsons-pr-${{ github.event.pull_request.number }}
+          name: evaluated-paper-jsons-pr-${{ steps.pr_meta.outputs.pr_number }}
           path: |
             data/index.json
             data/papers/*.json
@@ -102,10 +137,13 @@ jobs:
       - name: Label PR and comment evaluation summary
         id: eval_summary
         uses: actions/github-script@v7
+        env:
+          PR_NUMBER: ${{ steps.pr_meta.outputs.pr_number }}
         with:
           script: |
             const fs = require('fs');
             const { execSync } = require('child_process');
+            const prNumber = Number(process.env.PR_NUMBER);
             const statusOut = execSync('git status --porcelain data/contributions/').toString().trim();
             const changedFiles = statusOut
               ? statusOut.split('\n').map(l => l.slice(3).trim().replace(/^"|"$/g, '')).filter(f => f.endsWith('.json'))
@@ -139,14 +177,14 @@ jobs:
             const { data: currentLabels } = await github.rest.issues.listLabelsOnIssue({
               owner: context.repo.owner,
               repo: context.repo.repo,
-              issue_number: context.issue.number
+              issue_number: prNumber
             });
             for (const lbl of currentLabels) {
               if (statusLabels.includes(lbl.name) && !labelsToAdd.has(lbl.name)) {
                 await github.rest.issues.removeLabel({
                   owner: context.repo.owner,
                   repo: context.repo.repo,
-                  issue_number: context.issue.number,
+                  issue_number: prNumber,
                   name: lbl.name
                 }).catch(() => {});
               }
@@ -156,7 +194,7 @@ jobs:
               await github.rest.issues.addLabels({
                 owner: context.repo.owner,
                 repo: context.repo.repo,
-                issue_number: context.issue.number,
+                issue_number: prNumber,
                 labels: Array.from(labelsToAdd)
               });
             }
@@ -164,7 +202,7 @@ jobs:
             await github.rest.issues.createComment({
               owner: context.repo.owner,
               repo: context.repo.repo,
-              issue_number: context.issue.number,
+              issue_number: prNumber,
               body: summary
             });
 
@@ -172,10 +210,10 @@ jobs:
             core.setOutput('blocking_reasons', blockingReasons.join('; '));
 
       - name: Commit generated JSONs if PR is from same repository
-        if: github.event.pull_request.head.repo.full_name == github.repository
+        if: steps.pr_meta.outputs.same_repo == 'true'
         shell: powershell
         env:
-          PR_BRANCH: ${{ github.event.pull_request.head.ref }}
+          PR_BRANCH: ${{ steps.pr_meta.outputs.head_ref }}
         run: |
           $ErrorActionPreference = 'Stop'
           if (Test-Path _eval_data) { Remove-Item -Recurse -Force _eval_data }
