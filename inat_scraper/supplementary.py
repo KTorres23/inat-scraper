@@ -239,7 +239,7 @@ class SupplementaryParser:
                 print(f"Notice: could not inspect docx relationships: {e}")
 
             # 2. Check paragraphs
-            user_pattern = re.compile(r'@([a-zA-Z0-9_-]{3,30})\b')
+            user_pattern = re.compile(r'(?<![a-zA-Z0-9._%+-])@([a-zA-Z0-9_-]{3,30})(?!\.[a-zA-Z]{2,})\b')
             user_context_pattern = re.compile(r'(?i)(?:observer|contributor|photographer|user)\s*(?:name|handle|id|account)?\s*[:=]\s*@?([a-zA-Z0-9_-]{3,30})')
             user_via_inat = re.compile(r'(?i)(?:user|observer|photographer|courtesy of)\s+@?([a-zA-Z0-9_-]{3,30})\s+(?:on|via)\s+inat')
             url_obs_pattern = re.compile(r'(?:(?:https?://)?(?:www\.)?inaturalist\.org/observations/|inat\.org/(?:obs/)?|urn:catalog:iNaturalist:observations:)(\d{7,10})', re.IGNORECASE)
@@ -353,7 +353,7 @@ class SupplementaryParser:
             import ctypes
 
             pdf_doc = pdfium.PdfDocument(str(path))
-            user_pattern = re.compile(r'@([a-zA-Z0-9_-]{3,30})\b')
+            user_pattern = re.compile(r'(?<![a-zA-Z0-9._%+-])@([a-zA-Z0-9_-]{3,30})(?!\.[a-zA-Z]{2,})\b')
             user_context_pattern = re.compile(r'(?i)(?:observer|contributor|photographer|user)\s*(?:name|handle|id|account)?\s*[:=]\s*@?([a-zA-Z0-9_-]{3,30})')
             user_via_inat = re.compile(r'(?i)(?:user|observer|photographer|courtesy of)\s+@?([a-zA-Z0-9_-]{3,30})\s+(?:on|via)\s+inat')
             url_obs_pattern = re.compile(r'(?:(?:https?://)?(?:www\.)?inaturalist\.org/observations/|inat\.org/(?:obs/)?|urn:catalog:iNaturalist:observations:)(\d{7,10})', re.IGNORECASE)
