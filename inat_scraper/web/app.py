@@ -37,6 +37,7 @@ def get_pipeline() -> Pipeline:
 
 STATIC_DIR = Path(__file__).resolve().parent / "static"
 STATIC_DIR.mkdir(parents=True, exist_ok=True)
+ROOT_DIR = Path(__file__).resolve().parent.parent.parent
 
 # API Endpoints
 @app.get("/api/stats")
@@ -144,6 +145,9 @@ def generate_badge(username: str):
 # Serve the static single page application
 @app.get("/", response_class=HTMLResponse)
 def index_page():
+    root_index = ROOT_DIR / "index.html"
+    if root_index.exists():
+        return HTMLResponse(content=root_index.read_text(encoding="utf-8"))
     index_file = STATIC_DIR / "index.html"
     if index_file.exists():
         return HTMLResponse(content=index_file.read_text(encoding="utf-8"))
@@ -152,4 +156,5 @@ def index_page():
 if DATA_DIR.exists():
     app.mount("/data", StaticFiles(directory=str(DATA_DIR)), name="data")
 
+app.mount("/inat_scraper/web/static", StaticFiles(directory=str(STATIC_DIR)), name="repo_static")
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
