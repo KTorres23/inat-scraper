@@ -66,6 +66,7 @@ jobs:
             data/contributions/*.json
 
       - name: Label PR and comment evaluation summary
+        id: eval_summary
         uses: actions/github-script@v7
         with:
           script: |
@@ -77,6 +78,7 @@ jobs:
               : [];
 
             const labelsToAdd = new Set();
+            const blockingReasons = [];
             let summary = '### 🌿 iNat Paper Evaluation Results\n\n';
             if (changedFiles.length > 0) {
               for (const filePath of changedFiles) {
@@ -84,9 +86,15 @@ jobs:
                 const data = JSON.parse(fs.readFileSync(filePath, 'utf8'));
                 if (data.status) labelsToAdd.add(data.status);
                 let note = '';
-                if (data.status === 'needs_doi_input') note = ' — ⚠️ **Action needed:** DOI not found; please supply DOI/article metadata.';
-                else if (data.status === 'needs_review_supplementary') note = ' — 📎 **Needs review:** No citizen scientists credited, but unanalyzed supplementary material was detected.';
-                else if (data.status === 'inat_usage_only') note = ' — 🌿 **iNat usage only:** No individual citizen scientists credited.';
+                if (data.status === 'needs_doi_input') {
+                  note = ' — ⚠️ **Action needed:** DOI not found. Edit the PR description to add `Submitted DOI: \`10.xxxx/yyyy\`` and re-run the check.';
+                  blockingReasons.push(`${data.title}: missing DOI (needs_doi_input)`);
+                } else if (data.status === 'needs_review_supplementary') {
+                  note = ' — 📎 **Needs review:** No citizen scientists credited, but unanalyzed supplementary material was detected. Add the supplementary file(s) to `submissions/` and re-run.';
+                  blockingReasons.push(`${data.title}: unanalyzed supplementary material (needs_review_supplementary)`);
+                } else if (data.status === 'inat_usage_only') {
+                  note = ' — 🌿 **iNat usage only:** No individual citizen scientists credited.';
+                }
                 summary += `- **${data.title}** (${data.year || 'N/A'}) — Status: \`${data.status}\` | Contributions: ${data.contributions.length}${note}\n`;
               }
             } else {
@@ -109,18 +117,34 @@ jobs:
               body: summary
             });
 
+            core.setOutput('needs_action', blockingReasons.length > 0 ? 'true' : 'false');
+            core.setOutput('blocking_reasons', blockingReasons.join('; '));
+
       - name: Commit generated JSONs if PR is from same repository
         if: github.event.pull_request.head.repo.full_name == github.repository
         shell: powershell
         env:
           PR_BRANCH: ${{ github.event.pull_request.head.ref }}
         run: |
+          Copy-Item -Recurse -Force data _eval_data
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch origin $env:PR_BRANCH
           git checkout -B $env:PR_BRANCH FETCH_HEAD
+          New-Item -ItemType Directory -Force -Path data/papers, data/contributions | Out-Null
+          Copy-Item -Recurse -Force _eval_data/* data/
+          Remove-Item -Recurse -Force _eval_data
           git add data/index.json data/papers/ data/contributions/
           if (git status --porcelain data/) {
             git commit -m "chore: add evaluated paper and contribution JSONs"
             git push origin $env:PR_BRANCH
           }
+
+      - name: Merge gate (block merge if DOI input or supplementary review is required)
+        if: steps.eval_summary.outputs.needs_action == 'true'
+        shell: powershell
+        env:
+          REASONS: ${{ steps.eval_summary.outputs.blocking_reasons }}
+        run: |
+          Write-Error "PR blocked from merging until resolved: $env:REASONS"
+          exit 1

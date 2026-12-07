@@ -72,3 +72,40 @@ class CrossrefClient:
         except Exception as e:
             print(f"Error resolving DOI '{doi}': {e}")
         return None
+
+    def search_by_title(self, title: str, year: Optional[int] = None) -> Optional[Dict[str, Any]]:
+        """
+        Fallback Crossref bibliographic lookup by title when no DOI is found in the PDF.
+        Only accepts a strong title match (>= 75% word overlap).
+        """
+        if not title or len(title.strip()) < 10:
+            return None
+        try:
+            params = {"query.title": title.strip(), "rows": 3}
+            resp = self.session.get(CROSSREF_API_BASE, params=params, timeout=10)
+            if resp.status_code != 200:
+                return None
+            items = resp.json().get("message", {}).get("items", [])
+            query_words = {w for w in re.findall(r"[a-z0-9]+", title.lower()) if len(w) > 2}
+            if not query_words:
+                return None
+
+            for item in items:
+                cand_titles = item.get("title", [])
+                if not cand_titles:
+                    continue
+                cand_title = cand_titles[0]
+                cand_words = {w for w in re.findall(r"[a-z0-9]+", cand_title.lower()) if len(w) > 2}
+                if not cand_words:
+                    continue
+                overlap = len(query_words & cand_words) / max(len(query_words), len(cand_words))
+                if overlap >= 0.75 and item.get("DOI"):
+                    if year:
+                        pub = item.get("published") or item.get("published-print") or item.get("published-online") or {}
+                        parts = pub.get("date-parts", [[]])[0]
+                        if parts and abs(int(parts[0]) - int(year)) > 2:
+                            continue
+                    return self.resolve_doi(item["DOI"])
+        except Exception as e:
+            print(f"Error searching Crossref by title '{title}': {e}")
+        return None

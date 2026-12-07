@@ -82,13 +82,25 @@ class Pipeline:
         raw_header = parsed_doc.get("raw_header_text") or ""
         header_doi = find_doi_in_text(raw_header) or find_doi_in_text(full_text[:4000])
         doi = override_doi or header_doi or llm_findings.get("doi")
-        paper_id = doi or pdf_file.stem
         paper_meta = {}
         if doi:
             print(f"[*] Resolving academic metadata for DOI: {doi}...")
             paper_meta = self.crossref_client.resolve_doi(doi) or {}
+        elif llm_findings.get("title"):
+            print(f"[*] No DOI found in text; querying Crossref by extracted title...")
+            paper_meta = self.crossref_client.search_by_title(
+                llm_findings["title"],
+                year=llm_findings.get("year")
+            ) or {}
+            if paper_meta.get("doi"):
+                doi = paper_meta["doi"]
+                print(f"[+] Matched Crossref DOI from title: {doi}")
 
-        title = paper_meta.get("title") or llm_findings.get("title") or pdf_file.stem.replace("_", " ").title()
+        paper_id = doi or pdf_file.stem
+        llm_title = llm_findings.get("title")
+        if llm_title == "Extracted Paper":
+            llm_title = None
+        title = paper_meta.get("title") or llm_title or pdf_file.stem.replace("_", " ").title()
         authors = paper_meta.get("authors") or llm_findings.get("authors") or []
         journal = paper_meta.get("journal") or llm_findings.get("journal")
         year = paper_meta.get("year") or llm_findings.get("year")

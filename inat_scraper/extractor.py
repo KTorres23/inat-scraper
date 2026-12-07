@@ -78,34 +78,60 @@ Return ONLY the JSON object."""
 
             raw_content = response["message"]["content"]
             parsed_json = json.loads(raw_content)
-            
+            if not isinstance(parsed_json, dict):
+                parsed_json = {}
+
             # Post-process: Clean and validate DOI
             raw_doi = parsed_json.get("doi")
-            if raw_doi:
+            if isinstance(raw_doi, str):
                 if any(dummy in raw_doi for dummy in ["...", "xxxx", "real_doi", "example", "null"]):
                     parsed_json["doi"] = None
                 else:
                     parsed_json["doi"] = find_doi_in_text(raw_doi)
+            else:
+                parsed_json["doi"] = None
 
-            # Filter out dummy / placeholder observation IDs
+            # Normalize observations (handle dict, int, or str entries from LLM)
             clean_obs = []
-            for o in parsed_json.get("observations", []):
+            for o in (parsed_json.get("observations") or []):
+                if isinstance(o, dict):
+                    raw_id = o.get("id")
+                    obs_dict = o
+                elif isinstance(o, (int, str)):
+                    m = re.search(r'(\d{5,10})', str(o))
+                    if not m:
+                        continue
+                    raw_id = m.group(1)
+                    obs_dict = {"id": int(raw_id), "context": "Mentioned in paper text", "role": "distribution_record"}
+                else:
+                    continue
+
                 try:
-                    oid = int(o.get("id"))
+                    oid = int(raw_id)
                     if oid in [0, 1, 1234567, 12345678, 123456789, 99999999]:
                         continue
-                    clean_obs.append(o)
+                    obs_dict["id"] = oid
+                    clean_obs.append(obs_dict)
                 except (ValueError, TypeError):
                     continue
             parsed_json["observations"] = clean_obs
 
-            # Filter out dummy / placeholder contributor handles
+            # Normalize contributors (handle dict or str entries from LLM)
             clean_contribs = []
-            for c in parsed_json.get("contributors", []):
-                u = str(c.get("username", "")).strip("@ ").lower()
+            for c in (parsed_json.get("contributors") or []):
+                if isinstance(c, dict):
+                    u = str(c.get("username", "")).strip("@ ").lower()
+                    c_dict = c
+                elif isinstance(c, str):
+                    u = c.strip("@ ").lower()
+                    c_dict = {"username": u, "context": "Credited in paper text", "role": "acknowledged_contributor"}
+                else:
+                    continue
+
                 if not u or u in ["inat_username_or_handle", "username", "handle", "actual_username", "none", "null"]:
                     continue
-                clean_contribs.append(c)
+                c_dict["username"] = u
+                clean_contribs.append(c_dict)
             parsed_json["contributors"] = clean_contribs
 
             return parsed_json
@@ -183,9 +209,17 @@ Return ONLY the JSON object."""
         Heuristic fallback if LLM is unavailable or fails.
         """
         doi = find_doi_in_text(text)
+        title = None
+        for line in text.splitlines():
+            stripped = line.strip()
+            if stripped.startswith("#"):
+                candidate = stripped.lstrip("#").strip()
+                if len(candidate) > 8:
+                    title = candidate
+                    break
         return {
             "doi": doi,
-            "title": "Extracted Paper",
+            "title": title,
             "authors": [],
             "journal": None,
             "year": None,
