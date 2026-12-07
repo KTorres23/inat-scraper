@@ -38,9 +38,17 @@ Examples:
     # Scan command
     scan_parser = subparsers.add_parser("scan", help="Scan a research paper PDF for iNat citations")
     scan_parser.add_argument("pdf_path", type=str, help="Path to research paper PDF")
-    scan_parser.add_argument("--supplementary", "-s", type=str, nargs="*", help="Optional supplementary spreadsheet files (.xlsx, .csv)")
+    scan_parser.add_argument("--supplementary", "-s", type=str, nargs="*", help="Optional supplementary spreadsheet/PDF files")
     scan_parser.add_argument("--doi", type=str, default=None, help="Optional manual DOI override when DOI is missing from PDF")
     scan_parser.add_argument("--no-save", action="store_true", help="Do not save to database, just print results")
+
+    # Rescan command for already-merged / indexed papers
+    rescan_parser = subparsers.add_parser("rescan", help="Re-evaluate already-merged papers and refresh JSONs")
+    rescan_parser.add_argument("--pdf", type=str, nargs="*", help="Specific PDF path(s) to re-evaluate")
+    rescan_parser.add_argument("--status", type=str, nargs="*", help="Re-evaluate indexed papers matching status(es), e.g. needs_doi_input")
+    rescan_parser.add_argument("--all", action="store_true", help="Re-evaluate all indexed papers whose source PDF exists locally")
+    rescan_parser.add_argument("--doi", type=str, default=None, help="Optional manual DOI override (for single --pdf rescan)")
+    rescan_parser.add_argument("--supplementary", "-s", type=str, nargs="*", help="Optional supplementary files to attach")
 
     # User impact command
     user_parser = subparsers.add_parser("user-impact", help="Check scientific papers citing an iNaturalist user")
@@ -79,6 +87,60 @@ Examples:
         for cit in result.citations:
             obs_info = f"Observation #{cit.observation_id}" if cit.observation_id else "Acknowledged User"
             print(f"* @{cit.contributor_username} -> {obs_info} ({cit.citation_role}): \"{cit.context_snippet}\"")
+
+    elif args.command == "rescan":
+        from inat_scraper.pipeline import Pipeline
+        from inat_scraper.json_store import list_all_indexed_papers
+
+        pipeline = Pipeline(db=db)
+        targets = []
+
+        if args.pdf:
+            for p in args.pdf:
+                targets.append((p, args.doi))
+        else:
+            indexed = list_all_indexed_papers()
+            for _, entry in indexed:
+                st = entry.get("status")
+                if not args.all and args.status and st not in args.status:
+                    continue
+                if not args.all and not args.status:
+                    continue
+
+                pdf_candidate = entry.get("source_pdf")
+                if not pdf_candidate or not Path(pdf_candidate).exists():
+                    # Try matching PDF inside submissions/ or samples/ by slug tokens
+                    slug = entry.get("slug", "")
+                    tokens = [t for t in slug.replace(".", "_").split("_") if len(t) >= 4]
+                    matched_pdf = None
+                    for folder in (Path("submissions"), Path("samples")):
+                        if not folder.exists():
+                            continue
+                        for cand in folder.glob("*.pdf"):
+                            name_l = cand.stem.lower()
+                            if slug.lower() in name_l or (len(tokens) >= 2 and all(t.lower() in name_l for t in tokens[-2:])):
+                                matched_pdf = str(cand)
+                                break
+                        if matched_pdf:
+                            break
+                    pdf_candidate = matched_pdf
+
+                if pdf_candidate and Path(pdf_candidate).exists():
+                    targets.append((pdf_candidate, args.doi or entry.get("doi")))
+                else:
+                    print(f"[!] Skipping '{entry.get('title')}' (no local PDF found for source_pdf={entry.get('source_pdf')}).")
+
+        if not targets:
+            print("No matching papers found to re-evaluate. Pass --pdf, --status <status>, or --all.")
+            return
+
+        for pdf_path, doi_override in targets:
+            pipeline.process_paper(
+                pdf_path=pdf_path,
+                supplementary_paths=args.supplementary,
+                save_to_db=True,
+                override_doi=doi_override,
+            )
 
     elif args.command == "user-impact":
         impact = db.get_contributor_impact(args.username)

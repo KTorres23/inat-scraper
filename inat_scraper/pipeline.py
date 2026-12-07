@@ -8,7 +8,7 @@ from inat_scraper.supplementary import SupplementaryParser
 from inat_scraper.inat_client import InatClient
 from inat_scraper.crossref_client import CrossrefClient, find_doi_in_text
 from inat_scraper.database import Database
-from inat_scraper.json_store import save_scan_result_to_json
+from inat_scraper.json_store import save_scan_result_to_json, compute_file_sha256
 from inat_scraper.models import (
     Paper, Contributor, Observation, CitationLink, SupplementaryItem, ScanResult, CitationRole
 )
@@ -326,7 +326,10 @@ class Pipeline:
             print(f"[*] Saving verified findings to database...")
             self.db.save_scan_result(result)
 
-        json_paths = save_scan_result_to_json(result)
+        pdf_sha256 = compute_file_sha256(pdf_file)
+        json_paths = save_scan_result_to_json(result, pdf_sha256=pdf_sha256)
+        if json_paths.get("replaced_entries"):
+            print(f"[*] Replaced/deduplicated {len(json_paths['replaced_entries'])} existing paper entry(s).")
         print(f"[*] Saved JSON outputs: {json_paths['year_file']}, {json_paths['contributions_file']}")
 
         print(f"[+] Scan Complete!")

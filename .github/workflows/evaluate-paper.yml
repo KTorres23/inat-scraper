@@ -6,8 +6,24 @@ on:
   workflow_dispatch:
     inputs:
       pr_number:
-        description: 'Pull Request number to evaluate (e.g. 2)'
-        required: true
+        description: 'PR number to evaluate (leave blank to re-evaluate already-merged papers on main)'
+        required: false
+        type: string
+      rescan_pdf:
+        description: 'Already-merged PDF path on main to re-evaluate (e.g. submissions/ae33_2025_holloway.pdf)'
+        required: false
+        type: string
+      rescan_status:
+        description: 'Or batch re-evaluate merged papers by status: needs_doi_input, needs_review_supplementary, or all'
+        required: false
+        type: string
+      doi:
+        description: 'Optional DOI override for single-paper re-evaluation'
+        required: false
+        type: string
+      supplementary_paths:
+        description: 'Optional comma-separated supplementary file paths on main'
+        required: false
         type: string
 
 permissions:
@@ -27,18 +43,38 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.base.ref || 'main' }}
 
-      - name: Resolve PR metadata and optional DOI
+      - name: Resolve run mode and PR metadata
         id: pr_meta
         uses: actions/github-script@v7
         env:
           INPUT_PR_NUMBER: ${{ inputs.pr_number }}
+          INPUT_RESCAN_PDF: ${{ inputs.rescan_pdf }}
+          INPUT_RESCAN_STATUS: ${{ inputs.rescan_status }}
+          INPUT_DOI: ${{ inputs.doi }}
         with:
           script: |
+            const prInput = (process.env.INPUT_PR_NUMBER || '').trim();
+            const rescanPdf = (process.env.INPUT_RESCAN_PDF || '').trim();
+            const rescanStatus = (process.env.INPUT_RESCAN_STATUS || '').trim();
+            const inputDoi = (process.env.INPUT_DOI || '').trim();
+
+            if (context.eventName === 'workflow_dispatch' && !prInput) {
+              if (!rescanPdf && !rescanStatus) {
+                throw new Error('Provide either pr_number, rescan_pdf, or rescan_status.');
+              }
+              core.setOutput('mode', 'reeval');
+              core.setOutput('pr_number', '');
+              core.setOutput('head_ref', '');
+              core.setOutput('same_repo', 'false');
+              core.setOutput('doi', inputDoi);
+              return;
+            }
+
             let pr;
             if (context.eventName === 'pull_request_target') {
               pr = context.payload.pull_request;
             } else {
-              const prNum = Number((process.env.INPUT_PR_NUMBER || '').trim());
+              const prNum = Number(prInput);
               if (!prNum) {
                 throw new Error('Missing valid pr_number input.');
               }
@@ -52,38 +88,42 @@ jobs:
 
             const doiRegex = /10\.\d{4,9}\/[-._;()/:A-Za-z0-9]+/;
             const body = pr.body || '';
-            let foundDoi = '';
-            const explicitBody = body.match(/Submitted DOI:\s*`?(?:https?:\/\/doi\.org\/)?(10\.\d{4,9}\/[^\s`'"\)]+)`?/i);
-            if (explicitBody) {
-              foundDoi = explicitBody[1].replace(/[.,;)\]]+$/, '');
-            } else {
-              const { data: comments } = await github.rest.issues.listComments({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                issue_number: pr.number,
-                per_page: 50
-              });
-              for (const c of comments.reverse()) {
-                if (c.user && c.user.type === 'Bot') continue;
-                const m = (c.body || '').match(doiRegex);
-                if (m) {
-                  foundDoi = m[0].replace(/[.,;)\]]+$/, '');
-                  break;
+            let foundDoi = inputDoi;
+            if (!foundDoi) {
+              const explicitBody = body.match(/Submitted DOI:\s*`?(?:https?:\/\/doi\.org\/)?(10\.\d{4,9}\/[^\s`'"\)]+)`?/i);
+              if (explicitBody) {
+                foundDoi = explicitBody[1].replace(/[.,;)\]]+$/, '');
+              } else {
+                const { data: comments } = await github.rest.issues.listComments({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: pr.number,
+                  per_page: 50
+                });
+                for (const c of comments.reverse()) {
+                  if (c.user && c.user.type === 'Bot') continue;
+                  const m = (c.body || '').match(doiRegex);
+                  if (m) {
+                    foundDoi = m[0].replace(/[.,;)\]]+$/, '');
+                    break;
+                  }
                 }
-              }
-              if (!foundDoi) {
-                const m = body.match(doiRegex);
-                if (m) foundDoi = m[0].replace(/[.,;)\]]+$/, '');
+                if (!foundDoi) {
+                  const m = body.match(doiRegex);
+                  if (m) foundDoi = m[0].replace(/[.,;)\]]+$/, '');
+                }
               }
             }
 
             const sameRepo = Boolean(pr.head && pr.head.repo && pr.head.repo.full_name === `${context.repo.owner}/${context.repo.repo}`);
+            core.setOutput('mode', 'pr');
             core.setOutput('pr_number', String(pr.number));
             core.setOutput('head_ref', pr.head ? pr.head.ref : '');
             core.setOutput('same_repo', sameRepo ? 'true' : 'false');
             core.setOutput('doi', foundDoi);
 
       - name: Fetch only PR-added files in submissions/ (never PR code)
+        if: steps.pr_meta.outputs.mode == 'pr'
         shell: powershell
         env:
           PR_NUMBER: ${{ steps.pr_meta.outputs.pr_number }}
@@ -130,7 +170,8 @@ jobs:
           $mainPdfs | Out-File -FilePath pr_pdfs.txt -Encoding utf8
           $changedSupp | Out-File -FilePath pr_supp.txt -Encoding utf8
 
-      - name: Run iNat evaluation pipeline on PR-added PDFs only
+      - name: Run iNat evaluation pipeline on PR-added PDFs
+        if: steps.pr_meta.outputs.mode == 'pr'
         shell: powershell
         env:
           PR_DOI: ${{ steps.pr_meta.outputs.doi }}
@@ -152,10 +193,38 @@ jobs:
           }
           Remove-Item -Path pr_pdfs.txt, pr_supp.txt -ErrorAction SilentlyContinue
 
+      - name: Re-evaluate already-merged papers on main
+        if: steps.pr_meta.outputs.mode == 'reeval'
+        shell: powershell
+        env:
+          RESCAN_PDF: ${{ inputs.rescan_pdf }}
+          RESCAN_STATUS: ${{ inputs.rescan_status }}
+          RESCAN_DOI: ${{ inputs.doi }}
+          RESCAN_SUPP: ${{ inputs.supplementary_paths }}
+        run: |
+          $argsList = @('rescan')
+          if ($env:RESCAN_PDF) {
+            $argsList += @('--pdf', $env:RESCAN_PDF.Trim())
+          } elseif ($env:RESCAN_STATUS -eq 'all') {
+            $argsList += '--all'
+          } elseif ($env:RESCAN_STATUS) {
+            $argsList += @('--status') + ($env:RESCAN_STATUS -split '[\s,]+' | Where-Object { $_ })
+          }
+          if ($env:RESCAN_DOI) {
+            $argsList += @('--doi', $env:RESCAN_DOI.Trim())
+          }
+          if ($env:RESCAN_SUPP) {
+            $supp = @($env:RESCAN_SUPP -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+            if ($supp.Count -gt 0) {
+              $argsList += @('--supplementary') + $supp
+            }
+          }
+          python -m inat_scraper.cli @argsList
+
       - name: Upload generated JSON artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: evaluated-paper-jsons-pr-${{ steps.pr_meta.outputs.pr_number }}
+          name: evaluated-paper-jsons-${{ steps.pr_meta.outputs.pr_number || github.run_id }}
           path: |
             data/index.json
             data/papers/*.json
@@ -164,6 +233,7 @@ jobs:
 
       - name: Label PR and comment evaluation summary
         id: eval_summary
+        if: steps.pr_meta.outputs.mode == 'pr'
         uses: actions/github-script@v7
         env:
           PR_NUMBER: ${{ steps.pr_meta.outputs.pr_number }}
@@ -185,8 +255,16 @@ jobs:
                 if (!fs.existsSync(filePath)) continue;
                 const data = JSON.parse(fs.readFileSync(filePath, 'utf8'));
                 if (data.status) labelsToAdd.add(data.status);
+
+                const replaced = Array.isArray(data.replaced_entries) ? data.replaced_entries : [];
+                const duplicateResolved = replaced.some(r => r.status === 'verified' || r.status === 'inat_usage_only');
                 let note = '';
-                if (data.status === 'needs_doi_input') {
+                if (duplicateResolved) {
+                  labelsToAdd.add('duplicate_paper');
+                  const reasons = replaced.flatMap(r => r.reasons || []).join(', ');
+                  note = ` — ♻️ **Duplicate paper:** Already indexed on \`main\` (matched by: ${reasons || 'metadata'}).`;
+                  blockingReasons.push(`${data.title}: duplicate of already-indexed paper (duplicate_paper)`);
+                } else if (data.status === 'needs_doi_input') {
                   note = ' — ⚠️ **Action needed:** DOI not found. Edit the PR description to add `Submitted DOI: \`10.xxxx/yyyy\`` and re-run the check.';
                   blockingReasons.push(`${data.title}: missing DOI (needs_doi_input)`);
                 } else if (data.status === 'needs_review_supplementary') {
@@ -201,7 +279,7 @@ jobs:
               summary += 'No new PDFs in `submissions/` were found in this PR.\n';
             }
 
-            const statusLabels = ['needs_doi_input', 'needs_review_supplementary', 'inat_usage_only', 'verified'];
+            const statusLabels = ['needs_doi_input', 'needs_review_supplementary', 'inat_usage_only', 'verified', 'duplicate_paper'];
             const { data: currentLabels } = await github.rest.issues.listLabelsOnIssue({
               owner: context.repo.owner,
               repo: context.repo.repo,
@@ -238,7 +316,7 @@ jobs:
             core.setOutput('blocking_reasons', blockingReasons.join('; '));
 
       - name: Commit generated JSONs if PR is from same repository
-        if: steps.pr_meta.outputs.same_repo == 'true'
+        if: steps.pr_meta.outputs.mode == 'pr' && steps.pr_meta.outputs.same_repo == 'true'
         shell: powershell
         env:
           PR_BRANCH: ${{ steps.pr_meta.outputs.head_ref }}
@@ -258,14 +336,58 @@ jobs:
           if (Test-Path _eval_data/contributions) { Copy-Item -Force _eval_data/contributions/*.json data/contributions/ }
           if (Test-Path _eval_data/diagnostics) { Copy-Item -Force _eval_data/diagnostics/*.json data/diagnostics/ }
           Remove-Item -Recurse -Force _eval_data
-          git add data/index.json data/papers/ data/contributions/ data/diagnostics/
+          git add -A data/index.json data/papers/ data/contributions/ data/diagnostics/
           if (git status --porcelain data/) {
             git commit -m "chore: add evaluated paper and contribution JSONs"
             git push origin $env:PR_BRANCH
           }
 
-      - name: Merge gate (block merge if DOI input or supplementary review is required)
-        if: steps.eval_summary.outputs.needs_action == 'true'
+      - name: Open PR with updated JSONs for re-evaluated merged papers
+        if: steps.pr_meta.outputs.mode == 'reeval'
+        id: reeval_pr
+        shell: powershell
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          git add -A data/
+          if (-not (git status --porcelain data/)) {
+            Write-Host "No data/ changes produced during re-evaluation."
+            exit 0
+          }
+          $branchName = "reeval/papers-$env:RUN_ID"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b $branchName
+          git commit -m "chore: re-evaluate merged papers and refresh JSONs"
+          git push origin $branchName
+
+      - name: Create PR for re-evaluated branch
+        if: steps.pr_meta.outputs.mode == 'reeval'
+        uses: actions/github-script@v7
+        env:
+          RUN_ID: ${{ github.run_id }}
+        with:
+          script: |
+            const branchName = `reeval/papers-${process.env.RUN_ID}`;
+            const { data: branches } = await github.rest.repos.listBranches({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              per_page: 100
+            });
+            if (!branches.some(b => b.name === branchName)) return;
+            await github.rest.pulls.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: `Re-evaluate merged papers (run ${process.env.RUN_ID})`,
+              head: branchName,
+              base: 'main',
+              body: 'Automated re-evaluation of already-merged paper(s) via `workflow_dispatch`.'
+            });
+
+      - name: Merge gate (block merge if DOI input, supplementary review, or duplicate detected)
+        if: steps.pr_meta.outputs.mode == 'pr' && steps.eval_summary.outputs.needs_action == 'true'
         shell: powershell
         env:
           REASONS: ${{ steps.eval_summary.outputs.blocking_reasons }}
