@@ -32,6 +32,7 @@ jobs:
           if [ -f data/index.json ]; then cp data/index.json _site/data/; fi
           if [ -d data/papers ]; then cp -r data/papers _site/data/; fi
           if [ -d data/contributions ]; then cp -r data/contributions _site/data/; fi
+          if [ -d data/diagnostics ]; then cp -r data/diagnostics _site/data/; fi
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

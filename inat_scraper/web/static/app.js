@@ -127,9 +127,11 @@ document.addEventListener('DOMContentLoaded', () => {
     async function loadDiagnosticsTab(selectedPaperId = null) {
         if (!diagPaperSelect || !tabDiagContent) return;
         try {
-            const res = await fetch('/api/papers');
-            if (!res.ok) throw new Error('Could not fetch papers list');
-            const papers = await res.json();
+            let papers = allPapers && allPapers.length > 0 ? allPapers : staticPapers;
+            if (!papers || papers.length === 0) {
+                const res = await fetch('/api/papers');
+                if (res.ok) papers = await res.json();
+            }
 
             if (!papers || papers.length === 0) {
                 diagPaperSelect.innerHTML = `<option value="">No papers indexed yet</option>`;
@@ -138,8 +140,8 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             diagPaperSelect.innerHTML = papers.map(p => `
-                <option value="${p.id}" ${p.id === selectedPaperId ? 'selected' : ''}>
-                    [${p.year || 'N/A'}] ${p.title.length > 60 ? p.title.slice(0, 58) + '...' : p.title}
+                <option value="${escapeHtml(p.id)}" ${p.id === selectedPaperId ? 'selected' : ''}>
+                    [${p.year || 'N/A'}] ${escapeHtml(p.title.length > 60 ? p.title.slice(0, 58) + '...' : p.title)}
                 </option>
             `).join('');
 
@@ -150,17 +152,39 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    async function fetchPaperDiagnosticsData(paperId) {
+        // 1. Try local FastAPI endpoint if running
+        try {
+            const res = await fetch(`/api/papers/${encodeURIComponent(paperId)}`);
+            if (res.ok) {
+                const paper = await res.json();
+                if (paper && paper.diagnostics) return paper;
+            }
+        } catch {
+            // Static GitHub Pages mode: fall back to static diagnostics JSON below
+        }
+
+        // 2. Fallback to static data/diagnostics/<slug>.json
+        const summary = (allPapers || []).find(p => p.id === paperId)
+            || (staticPapers || []).find(p => p.id === paperId);
+        const slug = summary?.slug || String(paperId).replace(/[^a-zA-Z0-9._-]+/g, '_').replace(/^_+|_+$/g, '');
+        const diagPath = summary?.diagnostics_file || `data/diagnostics/${slug}.json`;
+        const diagRes = await fetch(`./${diagPath.replace(/^\/+/, '')}`);
+        if (!diagRes.ok) {
+            throw new Error('Stage diagnostics JSON has not been exported for this paper yet.');
+        }
+        return await diagRes.json();
+    }
+
     async function loadPaperDiagnostics(paperId) {
         if (!tabDiagContent) return;
         tabDiagContent.innerHTML = `<div class="diag-container" style="text-align:center; padding:2rem;"><p style="color:var(--primary-mint);">Loading full stage diagnostics & trace for paper...</p></div>`;
         try {
-            const res = await fetch(`/api/papers/${encodeURIComponent(paperId)}`);
-            if (!res.ok) throw new Error('Failed to load paper details');
-            const paper = await res.json();
+            const paper = await fetchPaperDiagnosticsData(paperId);
             tabDiagContent.innerHTML = buildDiagnosticsHtml(paper.diagnostics, paper.title, 'tab-diag');
             setupDiagTabListeners('tab-diag');
         } catch (e) {
-            tabDiagContent.innerHTML = `<div class="diag-container"><p style="color:#f87171;">Error loading diagnostics: ${e.message}</p></div>`;
+            tabDiagContent.innerHTML = `<div class="diag-container"><p style="color:#fbbf24;">${escapeHtml(e.message)}</p></div>`;
         }
     }
 
@@ -545,12 +569,10 @@ document.addEventListener('DOMContentLoaded', () => {
         document.querySelectorAll('.inspect-paper-btn').forEach(btn => {
             btn.addEventListener('click', async (e) => {
                 e.stopPropagation();
-                const paperId = btn.dataset.id;
+                const paperId = decodeURIComponent(btn.dataset.id);
                 try {
                     btn.textContent = 'Loading...';
-                    const res = await fetch(`/api/papers/${paperId}`);
-                    if (!res.ok) throw new Error('Stage diagnostics require the local FastAPI backend.');
-                    const paper = await res.json();
+                    const paper = await fetchPaperDiagnosticsData(paperId);
 
                     diagModalContent.innerHTML = `
                         <div style="margin-bottom:1rem;">

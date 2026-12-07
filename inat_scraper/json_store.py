@@ -49,8 +49,10 @@ def save_scan_result_to_json(result: ScanResult, base_dir: Path = DATA_DIR) -> D
     """
     papers_dir = base_dir / "papers"
     contributions_dir = base_dir / "contributions"
+    diagnostics_dir = base_dir / "diagnostics"
     papers_dir.mkdir(parents=True, exist_ok=True)
     contributions_dir.mkdir(parents=True, exist_ok=True)
+    diagnostics_dir.mkdir(parents=True, exist_ok=True)
 
     status = determine_paper_status(result)
     year_key = str(result.paper.year) if result.paper.year else "unknown"
@@ -83,7 +85,25 @@ def save_scan_result_to_json(result: ScanResult, base_dir: Path = DATA_DIR) -> D
     contrib_path = contributions_dir / f"{paper_slug}.json"
     contrib_path.write_text(json.dumps(contrib_payload, indent=2, ensure_ascii=False), encoding="utf-8")
 
-    # 2. Update year-indexed papers JSON
+    # 2. Save per-paper stage diagnostics JSON for static Review Stages UI
+    diagnostics_file_rel: Optional[str] = None
+    diag_path: Optional[Path] = None
+    if result.diagnostics:
+        diag_path = diagnostics_dir / f"{paper_slug}.json"
+        diag_payload = {
+            "paper_id": result.paper.id,
+            "paper_slug": paper_slug,
+            "doi": result.paper.doi,
+            "title": result.paper.title,
+            "year": result.paper.year,
+            "journal": result.paper.journal,
+            "status": status,
+            "diagnostics": result.diagnostics,
+        }
+        diag_path.write_text(json.dumps(diag_payload, indent=2, ensure_ascii=False), encoding="utf-8")
+        diagnostics_file_rel = f"data/diagnostics/{paper_slug}.json"
+
+    # 3. Update year-indexed papers JSON
     year_path = papers_dir / f"{year_key}.json"
     existing_papers: List[Dict[str, Any]] = []
     if year_path.exists():
@@ -104,6 +124,7 @@ def save_scan_result_to_json(result: ScanResult, base_dir: Path = DATA_DIR) -> D
         "contributors_count": len(result.contributors),
         "observations_count": len(result.observations),
         "contributions_file": f"data/contributions/{paper_slug}.json",
+        "diagnostics_file": diagnostics_file_rel,
     }
 
     # Replace existing entry if same id, else append
@@ -111,10 +132,15 @@ def save_scan_result_to_json(result: ScanResult, base_dir: Path = DATA_DIR) -> D
     updated.append(paper_summary)
     year_path.write_text(json.dumps(updated, indent=2, ensure_ascii=False), encoding="utf-8")
 
-    # 3. Rebuild static data/index.json manifest for frontend discovery
+    # 4. Rebuild static data/index.json manifest for frontend discovery
     index_path = rebuild_data_index(base_dir)
 
-    return {"year_file": year_path, "contributions_file": contrib_path, "index_file": index_path}
+    return {
+        "year_file": year_path,
+        "contributions_file": contrib_path,
+        "diagnostics_file": diag_path,
+        "index_file": index_path,
+    }
 
 
 def rebuild_data_index(base_dir: Path = DATA_DIR) -> Path:

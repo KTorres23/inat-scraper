@@ -97,6 +97,7 @@ jobs:
             data/index.json
             data/papers/*.json
             data/contributions/*.json
+            data/diagnostics/*.json
 
       - name: Label PR and comment evaluation summary
         id: eval_summary
@@ -185,12 +186,13 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch --force origin $env:PR_BRANCH
           git checkout -B $env:PR_BRANCH FETCH_HEAD
-          New-Item -ItemType Directory -Force -Path data/papers, data/contributions | Out-Null
+          New-Item -ItemType Directory -Force -Path data/papers, data/contributions, data/diagnostics | Out-Null
           if (Test-Path _eval_data/index.json) { Copy-Item -Force _eval_data/index.json data/index.json }
           if (Test-Path _eval_data/papers) { Copy-Item -Force _eval_data/papers/*.json data/papers/ }
           if (Test-Path _eval_data/contributions) { Copy-Item -Force _eval_data/contributions/*.json data/contributions/ }
+          if (Test-Path _eval_data/diagnostics) { Copy-Item -Force _eval_data/diagnostics/*.json data/diagnostics/ }
           Remove-Item -Recurse -Force _eval_data
-          git add data/index.json data/papers/ data/contributions/
+          git add data/index.json data/papers/ data/contributions/ data/diagnostics/
           if (git status --porcelain data/) {
             git commit -m "chore: add evaluated paper and contribution JSONs"
             git push origin $env:PR_BRANCH
