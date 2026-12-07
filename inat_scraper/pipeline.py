@@ -45,8 +45,9 @@ class Pipeline:
         tables = parsed_doc["tables_markdown"]
         quick_ids = set(parsed_doc["quick_extracted_ids"])
 
-        # Step 2: Check for supplementary material links in text
+        # Step 2: Check for supplementary material links and mentions in text
         detected_supp_links = SupplementaryParser.find_supplementary_links_in_text(full_text)
+        detected_supp_mentions = SupplementaryParser.find_supplementary_mentions_in_text(full_text)
         if detected_supp_links:
             print(f"[*] Detected {len(detected_supp_links)} potential external supplementary link(s) in paper.")
 
@@ -106,6 +107,15 @@ class Pipeline:
         year = paper_meta.get("year") or llm_findings.get("year")
         abstract = paper_meta.get("abstract")
 
+        # Combine regex-detected URLs, LLM-extracted supplementary references, and explicit supplementary mentions
+        llm_supp_refs = [
+            str(r).strip() for r in (llm_findings.get("supplementary_references") or [])
+            if isinstance(r, str) and r.strip()
+        ]
+        all_supp_links = list(dict.fromkeys(detected_supp_links + llm_supp_refs))
+        if not all_supp_links and detected_supp_mentions:
+            all_supp_links = [f"Text mention: {m}" for m in detected_supp_mentions[:3]]
+
         paper = Paper(
             id=paper_id,
             doi=doi,
@@ -115,7 +125,7 @@ class Pipeline:
             year=year,
             abstract=abstract,
             pdf_path=str(pdf_file.resolve()),
-            supplementary_links=detected_supp_links
+            supplementary_links=all_supp_links
         )
 
         # Step 6: Consolidate Candidate Observation IDs and Contributors
@@ -129,10 +139,18 @@ class Pipeline:
                 "source": "main_paper"
             }
 
-        # From LLM
+        # From LLM (guard against counts like "1276 observations" by requiring >= 7 digits or explicit URL)
         for obs in llm_findings.get("observations", []):
             try:
                 oid = int(obs.get("id"))
+                has_explicit_url = (
+                    f"observations/{oid}" in full_text
+                    or f"obs/{oid}" in full_text
+                    or oid in quick_ids
+                )
+                if oid < 1_000_000 and not has_explicit_url:
+                    print(f"[!] Ignoring short numeric candidate {oid} (no explicit iNat observation URL in text).")
+                    continue
                 candidate_obs_map[oid] = {
                     "role": obs.get("role", CitationRole.DISTRIBUTION_RECORD),
                     "context": obs.get("context", "Cited in paper"),
@@ -227,7 +245,8 @@ class Pipeline:
                 "name": "2. Supplementary Material & External Repositories",
                 "status": "success",
                 "files_parsed": [Path(s.filename_or_url).name for s in supp_items],
-                "detected_external_links": detected_supp_links,
+                "detected_external_links": all_supp_links,
+                "detected_text_mentions": detected_supp_mentions,
                 "observations_from_supp": list(supp_obs_ids),
                 "contributors_from_supp": list(supp_contributors)
             },

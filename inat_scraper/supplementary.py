@@ -8,11 +8,22 @@ from inat_scraper.models import SupplementaryItem
 # Regular expressions for external supplementary repositories
 SUPPLEMENTARY_URL_PATTERNS = [
     re.compile(r'https?://(?:www\.)?zenodo\.org/records?/\d+', re.IGNORECASE),
-    re.compile(r'https?://(?:www\.)?datadryad\.org/stash/dataset/doi:[^\s"\'<>]+', re.IGNORECASE),
-    re.compile(r'https?://(?:www\.)?figshare\.com/articles/[^\s"\'<>]+', re.IGNORECASE),
+    re.compile(r'https?://(?:www\.)?doi\.org/10\.5281/zenodo\.\d+', re.IGNORECASE),
+    re.compile(r'https?://(?:www\.)?datadryad\.org/(?:stash/dataset/)?doi:[^\s"\'<>]+', re.IGNORECASE),
+    re.compile(r'https?://(?:www\.)?doi\.org/10\.5061/dryad\.[^\s"\'<>]+', re.IGNORECASE),
+    re.compile(r'https?://(?:www\.)?figshare\.com/(?:articles|s)/[^\s"\'<>]+', re.IGNORECASE),
+    re.compile(r'https?://(?:www\.)?doi\.org/10\.6084/m9\.figshare\.[^\s"\'<>]+', re.IGNORECASE),
+    re.compile(r'https?://(?:www\.)?osf\.io/[a-z0-9]+', re.IGNORECASE),
     re.compile(r'https?://(?:www\.)?github\.com/[\w-]+/[\w.-]+', re.IGNORECASE),
     re.compile(r'https?://[^\s"\'<>]+\.supplementary[^\s"\'<>]*', re.IGNORECASE),
     re.compile(r'https?://[^\s"\'<>]+\.(?:xlsx|csv|tsv|zip|tar\.gz)', re.IGNORECASE),
+]
+
+SUPPLEMENTARY_PHRASE_PATTERNS = [
+    re.compile(r'\bsupplementary\s+(?:data|material|materials|file|files|table|tables|information|dataset)\b', re.IGNORECASE),
+    re.compile(r'\belectronic\s+supplementary\s+material\b', re.IGNORECASE),
+    re.compile(r'\bsupporting\s+information\b', re.IGNORECASE),
+    re.compile(r'\bappendix\s+[a-z0-9]+\b', re.IGNORECASE),
 ]
 
 # Patterns for iNaturalist observation IDs inside cells
@@ -31,11 +42,22 @@ class SupplementaryParser:
     @staticmethod
     def find_supplementary_links_in_text(text: str) -> List[str]:
         links = set()
-        for pattern in SUPPLEMENTARY_URL_PATTERNS:
+        # Also test text with soft-hyphen / line-wrapped URLs joined
+        normalized = re.sub(r'-\s*\n\s*', '', text)
+        for source in (text, normalized):
+            for pattern in SUPPLEMENTARY_URL_PATTERNS:
+                for match in pattern.finditer(source):
+                    clean_url = match.group(0).rstrip('.,;)]}')
+                    links.add(clean_url)
+        return sorted(links)
+
+    @staticmethod
+    def find_supplementary_mentions_in_text(text: str) -> List[str]:
+        mentions = set()
+        for pattern in SUPPLEMENTARY_PHRASE_PATTERNS:
             for match in pattern.finditer(text):
-                clean_url = match.group(0).rstrip('.,;)]}')
-                links.add(clean_url)
-        return list(links)
+                mentions.add(match.group(0).strip())
+        return sorted(mentions)
 
     @staticmethod
     def parse_file(file_path: str) -> SupplementaryItem:

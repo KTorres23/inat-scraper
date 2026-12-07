@@ -90,8 +90,9 @@ jobs:
         run: |
           New-Item -ItemType Directory -Force -Path submissions | Out-Null
           git fetch --force origin "pull/$env:PR_NUMBER/head:pr-$env:PR_NUMBER"
-          $changedFiles = git diff --name-only --diff-filter=AM HEAD "pr-$env:PR_NUMBER" -- "submissions/"
-          $changedPdfs = @()
+          $changedFiles = git -c core.quotePath=false diff --name-only --diff-filter=AM HEAD "pr-$env:PR_NUMBER" -- "submissions/"
+          $allPdfs = @()
+          $changedSupp = @()
           foreach ($file in $changedFiles) {
             if (-not $file) { continue }
             if ($file -notmatch '^submissions/.+\.(pdf|xlsx|csv|tsv|docx|doc)$') { continue }
@@ -102,10 +103,32 @@ jobs:
               continue
             }
             if ($file -match '\.pdf$') {
-              $changedPdfs += $file
+              $allPdfs += $file
+            } else {
+              $changedSupp += $file
             }
           }
-          $changedPdfs | Out-File -FilePath pr_pdfs.txt -Encoding utf8
+
+          $mainPdfs = @()
+          if ($allPdfs.Count -le 1) {
+            $mainPdfs = $allPdfs
+          } else {
+            foreach ($pdf in $allPdfs) {
+              $leaf = Split-Path -Leaf $pdf
+              if ($leaf -match '(?i)(supp|appendix|supporting|mmc\d+|table[_-]?s\d+|[_-]s\d+\b)') {
+                $changedSupp += $pdf
+              } else {
+                $mainPdfs += $pdf
+              }
+            }
+            if ($mainPdfs.Count -eq 0 -and $allPdfs.Count -gt 0) {
+              $mainPdfs = @($allPdfs[0])
+              $changedSupp = @($changedSupp | Where-Object { $_ -ne $allPdfs[0] })
+            }
+          }
+
+          $mainPdfs | Out-File -FilePath pr_pdfs.txt -Encoding utf8
+          $changedSupp | Out-File -FilePath pr_supp.txt -Encoding utf8
 
       - name: Run iNat evaluation pipeline on PR-added PDFs only
         shell: powershell
@@ -116,13 +139,18 @@ jobs:
           if ($env:PR_DOI) {
             $doiArg = @('--doi', $env:PR_DOI)
           }
+          $suppFiles = @(Get-Content -Path pr_supp.txt -ErrorAction SilentlyContinue | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+          $suppArg = @()
+          if ($suppFiles.Count -gt 0) {
+            $suppArg = @('--supplementary') + $suppFiles
+          }
           $pdfs = Get-Content -Path pr_pdfs.txt -ErrorAction SilentlyContinue
           foreach ($pdf in $pdfs) {
             $trimmed = $pdf.Trim()
             if (-not $trimmed) { continue }
-            python -m inat_scraper.cli scan $trimmed @doiArg
+            python -m inat_scraper.cli scan $trimmed @suppArg @doiArg
           }
-          Remove-Item -Path pr_pdfs.txt -ErrorAction SilentlyContinue
+          Remove-Item -Path pr_pdfs.txt, pr_supp.txt -ErrorAction SilentlyContinue
 
       - name: Upload generated JSON artifacts
         uses: actions/upload-artifact@v4
