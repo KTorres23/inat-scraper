@@ -35,5 +35,26 @@
     "pdf_sha256": "d19341c67f49e8c3942d6a3db2f2db7559ed774ea92c4af81beeb7d05bba31fe",
     "contributions_file": "data/contributions/10.1016_j.scitotenv.2025.179948.json",
     "diagnostics_file": "data/diagnostics/10.1016_j.scitotenv.2025.179948.json"
+  },
+  {
+    "id": "10.3958/059.050.0304",
+    "slug": "10.3958_059.050.0304",
+    "doi": "10.3958/059.050.0304",
+    "article_url": null,
+    "title": "iNaturalist records lead to rediscovery and range extension of rare tiger beetles1",
+    "authors": [
+      "Alexander J. Harman",
+      "Michael A. Caballero",
+      "Elena J. Oey"
+    ],
+    "journal": "Southwestern Entomologist",
+    "year": 2025,
+    "status": "inat_usage_only",
+    "contributors_count": 0,
+    "observations_count": 0,
+    "source_pdf": "submissions/Harman_et_al_2025.pdf",
+    "pdf_sha256": "83b992f3223333a8b4f549fa0b384c2559d5dd2c1fe51a1dff6f4cc70d3111ef",
+    "contributions_file": "data/contributions/10.3958_059.050.0304.json",
+    "diagnostics_file": "data/diagnostics/10.3958_059.050.0304.json"
   }
 ]
