@@ -76,5 +76,23 @@
     "pdf_sha256": "c63ad9a4ebcf4a720a2cf2e8e354d791656e5db7d9de222a033e4e2a9eaaf2f7",
     "contributions_file": "data/contributions/10.3390_d17070463.json",
     "diagnostics_file": "data/diagnostics/10.3390_d17070463.json"
+    "id": "10.5334/cstp.847",
+    "slug": "10.5334_cstp.847",
+    "doi": "10.5334/cstp.847",
+    "article_url": null,
+    "title": "The High Seas at Your Fingertips: A Case Study of the Living Sailor Leveraging Community Science to Answer Decades Old Questions in High Seas Biogeography",
+    "authors": [
+      "Tom Iwanicki",
+      "Rebecca R. Helm"
+    ],
+    "journal": "Citizen Science: Theory and Practice",
+    "year": 2025,
+    "status": "verified",
+    "contributors_count": 1,
+    "observations_count": 0,
+    "source_pdf": "submissions/68ecc97e9435e.pdf",
+    "pdf_sha256": "6a32e91c23cfe328399287c92c31ba5a5978054370f60e8412fda77f8f6b33c8",
+    "contributions_file": "data/contributions/10.5334_cstp.847.json",
+    "diagnostics_file": "data/diagnostics/10.5334_cstp.847.json"
   }
 ]

@@ -18,7 +18,6 @@
   "status_counts": {
     "needs_doi_input": 2,
     "inat_usage_only": 3,
-    "verified": 3,
-    "needs_review_supplementary": 1
+    "verified": 4
   }
 }
