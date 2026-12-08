@@ -1,0 +1,22 @@
+{
+  "paper_id": "pkpadmin,+JESBC-2019-contents-pages-59-63+(1)",
+  "paper_slug": "pkpadmin_JESBC-2019-contents-pages-59-63_1",
+  "doi": null,
+  "title": "Promachus dimidiatus Curran (Diptera: Asilidae): a robber fly genus and species new to British Columbia",
+  "year": 2024,
+  "journal": null,
+  "status": "needs_doi_input",
+  "source_pdf": "submissions/pkpadmin,+JESBC-2019-contents-pages-59-63+(1).pdf",
+  "pdf_sha256": "3b6223a4677d5dc158201023efe61f296bc14d8ccd3244b4641c2f503cf711c6",
+  "replaced_entries": [],
+  "contributions": [
+    {
+      "inat_user_id": 62251,
+      "inat_username": "tyson_ehlers",
+      "observation_id": 18905860,
+      "citation_role": "distribution_record",
+      "context_snippet": "Cited in paper",
+      "source": "main_paper"
+    }
+  ]
+}
