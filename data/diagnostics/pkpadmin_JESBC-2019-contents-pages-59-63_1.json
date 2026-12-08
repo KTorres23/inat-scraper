@@ -156,21 +156,21 @@
       ],
       "rejected_observation_ids": [],
       "candidate_usernames_checked": [
-        "angela manweiler",
-        "todd kohler",
-        "tyson ehlers",
+        "erik hayes",
         "denis knopp",
-        "erik hayes"
+        "tyson ehlers",
+        "angela manweiler",
+        "todd kohler"
       ],
       "verified_usernames": [
         "tyson_ehlers"
       ],
       "rejected_usernames": [
-        "angela manweiler",
-        "todd kohler",
-        "tyson ehlers",
+        "erik hayes",
         "denis knopp",
-        "erik hayes"
+        "tyson ehlers",
+        "angela manweiler",
+        "todd kohler"
       ]
     },
     "step_6_curated_citations": {
