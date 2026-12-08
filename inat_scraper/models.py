@@ -3,8 +3,9 @@ from pydantic import BaseModel, Field
 from datetime import datetime
 
 class Paper(BaseModel):
-    id: str  # DOI or slug
+    id: str  # DOI, article URL, or slug
     doi: Optional[str] = None
+    article_url: Optional[str] = None
     title: str
     authors: List[str] = []
     journal: Optional[str] = None

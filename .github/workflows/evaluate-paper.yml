@@ -21,6 +21,10 @@ on:
         description: 'Optional DOI override for single-paper re-evaluation'
         required: false
         type: string
+      article_url:
+        description: 'Optional journal article URL when the paper has no DOI'
+        required: false
+        type: string
       supplementary_paths:
         description: 'Optional comma-separated supplementary file paths on main'
         required: false
@@ -51,12 +55,14 @@ jobs:
           INPUT_RESCAN_PDF: ${{ inputs.rescan_pdf }}
           INPUT_RESCAN_STATUS: ${{ inputs.rescan_status }}
           INPUT_DOI: ${{ inputs.doi }}
+          INPUT_ARTICLE_URL: ${{ inputs.article_url }}
         with:
           script: |
             const prInput = (process.env.INPUT_PR_NUMBER || '').trim();
             const rescanPdf = (process.env.INPUT_RESCAN_PDF || '').trim();
             const rescanStatus = (process.env.INPUT_RESCAN_STATUS || '').trim();
             const inputDoi = (process.env.INPUT_DOI || '').trim();
+            const inputUrl = (process.env.INPUT_ARTICLE_URL || '').trim();
 
             if (context.eventName === 'workflow_dispatch' && !prInput) {
               if (!rescanPdf && !rescanStatus) {
@@ -67,6 +73,7 @@ jobs:
               core.setOutput('head_ref', '');
               core.setOutput('same_repo', 'false');
               core.setOutput('doi', inputDoi);
+              core.setOutput('article_url', inputUrl);
               return;
             }
 
@@ -87,30 +94,43 @@ jobs:
             }
 
             const doiRegex = /10\.\d{4,9}\/[-._;()/:A-Za-z0-9]+/;
+            const urlTagRegex = /(?:Article URL|Submitted URL|Journal URL|URL|Submitted DOI):\s*`?(https?:\/\/[^\s`'"\)]+)`?/i;
             const body = pr.body || '';
             let foundDoi = inputDoi;
+            let foundUrl = inputUrl;
+
+            const { data: comments } = await github.rest.issues.listComments({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: pr.number,
+              per_page: 50
+            });
+            const nonBotTexts = [
+              ...comments.filter(c => !(c.user && c.user.type === 'Bot')).reverse().map(c => c.body || ''),
+              body
+            ];
+
             if (!foundDoi) {
               const explicitBody = body.match(/Submitted DOI:\s*`?(?:https?:\/\/doi\.org\/)?(10\.\d{4,9}\/[^\s`'"\)]+)`?/i);
               if (explicitBody) {
                 foundDoi = explicitBody[1].replace(/[.,;)\]]+$/, '');
               } else {
-                const { data: comments } = await github.rest.issues.listComments({
-                  owner: context.repo.owner,
-                  repo: context.repo.repo,
-                  issue_number: pr.number,
-                  per_page: 50
-                });
-                for (const c of comments.reverse()) {
-                  if (c.user && c.user.type === 'Bot') continue;
-                  const m = (c.body || '').match(doiRegex);
+                for (const txt of nonBotTexts) {
+                  const m = txt.match(doiRegex);
                   if (m) {
                     foundDoi = m[0].replace(/[.,;)\]]+$/, '');
                     break;
                   }
                 }
-                if (!foundDoi) {
-                  const m = body.match(doiRegex);
-                  if (m) foundDoi = m[0].replace(/[.,;)\]]+$/, '');
+              }
+            }
+
+            if (!foundUrl) {
+              for (const txt of nonBotTexts) {
+                const um = txt.match(urlTagRegex);
+                if (um && !doiRegex.test(um[1])) {
+                  foundUrl = um[1].replace(/[.,;)\]]+$/, '');
+                  break;
                 }
               }
             }
@@ -121,6 +141,7 @@ jobs:
             core.setOutput('head_ref', pr.head ? pr.head.ref : '');
             core.setOutput('same_repo', sameRepo ? 'true' : 'false');
             core.setOutput('doi', foundDoi);
+            core.setOutput('article_url', foundUrl);
 
       - name: Fetch only PR-added files in submissions/ (never PR code)
         if: steps.pr_meta.outputs.mode == 'pr'
@@ -175,10 +196,15 @@ jobs:
         shell: powershell
         env:
           PR_DOI: ${{ steps.pr_meta.outputs.doi }}
+          PR_URL: ${{ steps.pr_meta.outputs.article_url }}
         run: |
           $doiArg = @()
           if ($env:PR_DOI) {
             $doiArg = @('--doi', $env:PR_DOI)
+          }
+          $urlArg = @()
+          if ($env:PR_URL) {
+            $urlArg = @('--url', $env:PR_URL)
           }
           $suppFiles = @(Get-Content -Path pr_supp.txt -ErrorAction SilentlyContinue | ForEach-Object { $_.Trim() } | Where-Object { $_ })
           $suppArg = @()
@@ -189,7 +215,7 @@ jobs:
           foreach ($pdf in $pdfs) {
             $trimmed = $pdf.Trim()
             if (-not $trimmed) { continue }
-            python -m inat_scraper.cli scan $trimmed @suppArg @doiArg
+            python -m inat_scraper.cli scan $trimmed @suppArg @doiArg @urlArg
           }
           Remove-Item -Path pr_pdfs.txt, pr_supp.txt -ErrorAction SilentlyContinue
 
@@ -200,6 +226,7 @@ jobs:
           RESCAN_PDF: ${{ inputs.rescan_pdf }}
           RESCAN_STATUS: ${{ inputs.rescan_status }}
           RESCAN_DOI: ${{ inputs.doi }}
+          RESCAN_URL: ${{ inputs.article_url }}
           RESCAN_SUPP: ${{ inputs.supplementary_paths }}
         run: |
           $argsList = @('rescan')
@@ -212,6 +239,9 @@ jobs:
           }
           if ($env:RESCAN_DOI) {
             $argsList += @('--doi', $env:RESCAN_DOI.Trim())
+          }
+          if ($env:RESCAN_URL) {
+            $argsList += @('--url', $env:RESCAN_URL.Trim())
           }
           if ($env:RESCAN_SUPP) {
             $supp = @($env:RESCAN_SUPP -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ })
@@ -265,8 +295,8 @@ jobs:
                   note = ` — ♻️ **Duplicate paper:** Already indexed on \`main\` (matched by: ${reasons || 'metadata'}).`;
                   blockingReasons.push(`${data.title}: duplicate of already-indexed paper (duplicate_paper)`);
                 } else if (data.status === 'needs_doi_input') {
-                  note = ' — ⚠️ **Action needed:** DOI not found. Edit the PR description to add `Submitted DOI: \`10.xxxx/yyyy\`` and re-run the check.';
-                  blockingReasons.push(`${data.title}: missing DOI (needs_doi_input)`);
+                  note = ' — ⚠️ **Action needed:** No DOI or article URL found. Add `Submitted DOI: \`10.xxxx/yyyy\`` or `Article URL: \`https://...\`` in the PR description/comments and re-run.';
+                  blockingReasons.push(`${data.title}: missing DOI or article URL (needs_doi_input)`);
                 } else if (data.status === 'needs_review_supplementary') {
                   note = ' — 📎 **Needs review:** No citizen scientists credited, but unanalyzed supplementary material was detected. Add the supplementary file(s) to `submissions/` and re-run.';
                   blockingReasons.push(`${data.title}: unanalyzed supplementary material (needs_review_supplementary)`);

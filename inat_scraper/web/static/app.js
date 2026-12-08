@@ -312,6 +312,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     paper_authors: [],
                     paper_journal: m.paper.journal,
                     doi: m.paper.doi,
+                    article_url: m.paper.article_url,
                     context_snippet: m.contrib.context_snippet,
                     citation_role: m.contrib.citation_role || 'distribution_record',
                     source: m.contrib.source || 'main_paper'
@@ -375,7 +376,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <span class="paper-year-pill">${cit.paper_year || 'Publication'}</span>
                     </div>
                     <div class="paper-authors">Authors: ${Array.isArray(cit.paper_authors) ? cit.paper_authors.join(', ') : (cit.paper_authors || 'Research Team')}</div>
-                    <div class="paper-journal">${cit.paper_journal || 'Peer-reviewed Journal'} ${cit.doi ? `• <a href="https://doi.org/${cit.doi}" target="_blank" style="color:var(--primary-mint)">https://doi.org/${cit.doi}</a>` : ''}</div>
+                    <div class="paper-journal">${cit.paper_journal || 'Peer-reviewed Journal'} ${cit.doi ? `• <a href="https://doi.org/${cit.doi}" target="_blank" style="color:var(--primary-mint)">https://doi.org/${cit.doi}</a>` : (cit.article_url ? `• <a href="${escapeHtml(cit.article_url)}" target="_blank" style="color:var(--primary-mint)">Journal Article ↗</a>` : '')}</div>
                     
                     <div class="citation-quote-box">
                         "${cit.context_snippet || 'Observation data utilized in scientific study.'}"
@@ -487,7 +488,7 @@ document.addEventListener('DOMContentLoaded', () => {
             verified: { label: '✅ Verified Contributions', bg: 'rgba(16,185,129,0.16)', color: '#34d399', border: 'rgba(16,185,129,0.4)' },
             inat_usage_only: { label: '🌿 iNat Usage Only', bg: 'rgba(59,130,246,0.15)', color: '#93c5fd', border: 'rgba(59,130,246,0.35)' },
             needs_review_supplementary: { label: '📎 Needs Review (Supplementary)', bg: 'rgba(245,158,11,0.16)', color: '#fbbf24', border: 'rgba(245,158,11,0.4)' },
-            needs_doi_input: { label: '🔍 Needs DOI Input', bg: 'rgba(239,68,68,0.16)', color: '#fca5a5', border: 'rgba(239,68,68,0.4)' }
+            needs_doi_input: { label: '🔍 Needs DOI / URL Input', bg: 'rgba(239,68,68,0.16)', color: '#fca5a5', border: 'rgba(239,68,68,0.4)' }
         };
         const cfg = map[status] || map.verified;
         return `<span style="display:inline-block; padding:0.2rem 0.55rem; border-radius:999px; font-size:0.72rem; font-weight:700; background:${cfg.bg}; color:${cfg.color}; border:1px solid ${cfg.border};">${cfg.label}</span>`;
@@ -533,7 +534,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <button type="button" class="chip inspect-paper-btn" data-id="${encodeURIComponent(p.id)}" style="padding:0.25rem 0.65rem; font-size:0.78rem; border-color:var(--primary-emerald); color:var(--primary-mint);">
                             🔬 Review Stages
                         </button>
-                        ${p.doi ? `<a href="https://doi.org/${p.doi}" target="_blank" class="obs-link">DOI ↗</a>` : ''}
+                        ${p.doi ? `<a href="https://doi.org/${p.doi}" target="_blank" class="obs-link">DOI ↗</a>` : (p.article_url ? `<a href="${escapeHtml(p.article_url)}" target="_blank" class="obs-link">Article ↗</a>` : '')}
                     </div>
                 </div>
             </div>
@@ -613,6 +614,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const matchesQuery = !query ||
                 p.title.toLowerCase().includes(query) ||
                 (p.doi && p.doi.toLowerCase().includes(query)) ||
+                (p.article_url && p.article_url.toLowerCase().includes(query)) ||
                 (p.journal && p.journal.toLowerCase().includes(query)) ||
                 (Array.isArray(p.authors) && p.authors.some(a => a.toLowerCase().includes(query)));
             const matchesYear = !yearVal || String(p.year) === yearVal;

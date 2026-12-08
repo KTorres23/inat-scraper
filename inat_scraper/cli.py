@@ -40,6 +40,7 @@ Examples:
     scan_parser.add_argument("pdf_path", type=str, help="Path to research paper PDF")
     scan_parser.add_argument("--supplementary", "-s", type=str, nargs="*", help="Optional supplementary spreadsheet/PDF files")
     scan_parser.add_argument("--doi", type=str, default=None, help="Optional manual DOI override when DOI is missing from PDF")
+    scan_parser.add_argument("--url", "--article-url", dest="article_url", type=str, default=None, help="Optional journal article URL when paper has no DOI")
     scan_parser.add_argument("--no-save", action="store_true", help="Do not save to database, just print results")
 
     # Rescan command for already-merged / indexed papers
@@ -48,6 +49,7 @@ Examples:
     rescan_parser.add_argument("--status", type=str, nargs="*", help="Re-evaluate indexed papers matching status(es), e.g. needs_doi_input")
     rescan_parser.add_argument("--all", action="store_true", help="Re-evaluate all indexed papers whose source PDF exists locally")
     rescan_parser.add_argument("--doi", type=str, default=None, help="Optional manual DOI override (for single --pdf rescan)")
+    rescan_parser.add_argument("--url", "--article-url", dest="article_url", type=str, default=None, help="Optional journal article URL when paper has no DOI")
     rescan_parser.add_argument("--supplementary", "-s", type=str, nargs="*", help="Optional supplementary files to attach")
 
     # User impact command
@@ -81,7 +83,8 @@ Examples:
             pdf_path=args.pdf_path,
             supplementary_paths=args.supplementary,
             save_to_db=not args.no_save,
-            override_doi=args.doi
+            override_doi=args.doi,
+            override_url=args.article_url
         )
         print("\n--- Summary of Citations ---")
         for cit in result.citations:
@@ -97,7 +100,7 @@ Examples:
 
         if args.pdf:
             for p in args.pdf:
-                targets.append((p, args.doi))
+                targets.append((p, args.doi, args.article_url))
         else:
             indexed = list_all_indexed_papers()
             for _, entry in indexed:
@@ -126,7 +129,7 @@ Examples:
                     pdf_candidate = matched_pdf
 
                 if pdf_candidate and Path(pdf_candidate).exists():
-                    targets.append((pdf_candidate, args.doi or entry.get("doi")))
+                    targets.append((pdf_candidate, args.doi or entry.get("doi"), args.article_url or entry.get("article_url")))
                 else:
                     print(f"[!] Skipping '{entry.get('title')}' (no local PDF found for source_pdf={entry.get('source_pdf')}).")
 
@@ -134,12 +137,13 @@ Examples:
             print("No matching papers found to re-evaluate. Pass --pdf, --status <status>, or --all.")
             return
 
-        for pdf_path, doi_override in targets:
+        for pdf_path, doi_override, url_override in targets:
             pipeline.process_paper(
                 pdf_path=pdf_path,
                 supplementary_paths=args.supplementary,
                 save_to_db=True,
                 override_doi=doi_override,
+                override_url=url_override,
             )
 
     elif args.command == "user-impact":

@@ -143,3 +143,69 @@ class CrossrefClient:
         except Exception as e:
             print(f"Error searching Crossref by title '{title}': {e}")
         return None
+
+    def resolve_article_url(self, article_url: str) -> Optional[Dict[str, Any]]:
+        """
+        Lightweight fallback for journals without DOIs: fetches standard Highwire /
+        Google Scholar citation_* HTML meta tags from the journal article URL.
+        """
+        if not article_url or not article_url.startswith(("http://", "https://")):
+            return None
+        try:
+            resp = self.session.get(article_url, timeout=10)
+            if resp.status_code != 200:
+                return None
+            html_text = resp.text[:200_000]
+
+            # Check if the page actually exposes a DOI meta tag
+            doi_meta = re.search(
+                r'<meta[^>]+name=["\']citation_doi["\'][^>]+content=["\']([^"\']+)["\']',
+                html_text, re.IGNORECASE
+            )
+            if doi_meta:
+                found_doi = find_doi_in_text(doi_meta.group(1))
+                if found_doi:
+                    resolved = self.resolve_doi(found_doi)
+                    if resolved:
+                        resolved["article_url"] = article_url
+                        return resolved
+
+            def _meta_first(name: str) -> Optional[str]:
+                m = re.search(
+                    rf'<meta[^>]+name=["\']{name}["\'][^>]+content=["\']([^"\']+)["\']',
+                    html_text, re.IGNORECASE
+                )
+                return m.group(1).strip() if m else None
+
+            title = _meta_first("citation_title") or _meta_first("og:title")
+            if not title:
+                t_match = re.search(r'<title[^>]*>(.*?)</title>', html_text, re.IGNORECASE | re.DOTALL)
+                if t_match:
+                    title = re.sub(r'\s+', ' ', t_match.group(1)).strip()
+
+            authors = [
+                m.group(1).strip()
+                for m in re.finditer(
+                    r'<meta[^>]+name=["\']citation_author["\'][^>]+content=["\']([^"\']+)["\']',
+                    html_text, re.IGNORECASE
+                )
+                if m.group(1).strip()
+            ]
+            journal = _meta_first("citation_journal_title") or _meta_first("og:site_name")
+            pub_date = _meta_first("citation_publication_date") or _meta_first("citation_date")
+            year = None
+            if pub_date:
+                ym = re.search(r'(19\d{2}|20\d{2})', pub_date)
+                if ym:
+                    year = int(ym.group(1))
+
+            return {
+                "article_url": article_url,
+                "title": title,
+                "authors": authors,
+                "journal": journal,
+                "year": year,
+            }
+        except Exception as e:
+            print(f"Notice: could not fetch metadata from article URL '{article_url}': {e}")
+        return None

@@ -26,7 +26,8 @@ class Pipeline:
         pdf_path: str,
         supplementary_paths: Optional[List[str]] = None,
         save_to_db: bool = True,
-        override_doi: Optional[str] = None
+        override_doi: Optional[str] = None,
+        override_url: Optional[str] = None
     ) -> ScanResult:
         """
         Executes the full extraction and curation pipeline for a research paper PDF.
@@ -78,10 +79,15 @@ class Pipeline:
             materials=parsed_doc.get("materials_examined")
         )
 
-        # Step 5: Resolve Paper Metadata (Crossref / DOI)
+        # Step 5: Resolve Paper Metadata (Crossref / DOI / Journal Article URL)
         # Always prioritize header DOI from raw PDF header text (including marginalia) or first 4000 chars over LLM guesses
         raw_header = parsed_doc.get("raw_header_text") or ""
         header_doi = find_doi_in_text(raw_header) or find_doi_in_text(full_text[:4000])
+        article_url = override_url.strip() if override_url else None
+        if override_doi and override_doi.strip().startswith(("http://", "https://")) and not find_doi_in_text(override_doi):
+            article_url = article_url or override_doi.strip()
+            override_doi = None
+
         doi = override_doi or header_doi or llm_findings.get("doi")
         paper_meta = {}
         if doi:
@@ -97,7 +103,14 @@ class Pipeline:
                 doi = paper_meta["doi"]
                 print(f"[+] Matched Crossref DOI from title: {doi}")
 
-        paper_id = doi or pdf_file.stem
+        if not doi and article_url:
+            print(f"[*] Resolving article metadata from journal URL: {article_url}...")
+            url_meta = self.crossref_client.resolve_article_url(article_url) or {}
+            if url_meta.get("doi"):
+                doi = url_meta["doi"]
+            paper_meta = {k: v for k, v in url_meta.items() if v} if url_meta else paper_meta
+
+        paper_id = doi or article_url or pdf_file.stem
         llm_title = llm_findings.get("title")
         if llm_title == "Extracted Paper":
             llm_title = None
@@ -119,6 +132,7 @@ class Pipeline:
         paper = Paper(
             id=paper_id,
             doi=doi,
+            article_url=article_url,
             title=title,
             authors=authors,
             journal=journal,

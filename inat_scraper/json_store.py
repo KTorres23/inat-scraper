@@ -54,6 +54,7 @@ def list_all_indexed_papers(base_dir: Path = DATA_DIR) -> List[Tuple[Path, Dict[
 def find_existing_paper_matches(
     paper_id: str,
     doi: Optional[str] = None,
+    article_url: Optional[str] = None,
     title: Optional[str] = None,
     year: Optional[int] = None,
     pdf_sha256: Optional[str] = None,
@@ -61,10 +62,11 @@ def find_existing_paper_matches(
     base_dir: Path = DATA_DIR,
 ) -> List[Dict[str, Any]]:
     """
-    Find existing indexed papers matching by id, DOI, PDF SHA-256, source PDF path,
-    or normalized title (+ year when present).
+    Find existing indexed papers matching by id, DOI, article_url, PDF SHA-256,
+    source PDF path, or normalized title (+ year when present).
     """
     norm_doi = doi.strip().lower() if doi else None
+    norm_url = article_url.strip().rstrip("/").lower() if article_url else None
     norm_title = _normalize_title(title)
     norm_source = source_pdf.replace("\\", "/").lower() if source_pdf else None
 
@@ -75,6 +77,8 @@ def find_existing_paper_matches(
             reasons.append("id")
         if norm_doi and entry.get("doi") and str(entry["doi"]).strip().lower() == norm_doi:
             reasons.append("doi")
+        if norm_url and entry.get("article_url") and str(entry["article_url"]).strip().rstrip("/").lower() == norm_url:
+            reasons.append("article_url")
         if pdf_sha256 and entry.get("pdf_sha256") and entry["pdf_sha256"] == pdf_sha256:
             reasons.append("pdf_sha256")
         if norm_source and entry.get("source_pdf") and str(entry["source_pdf"]).replace("\\", "/").lower() == norm_source:
@@ -136,12 +140,12 @@ def _remove_stale_paper_entries(
 def determine_paper_status(result: ScanResult) -> str:
     """
     Classify paper status:
-    - 'needs_doi_input': Crossref/DOI was not resolved
+    - 'needs_doi_input': Neither DOI nor journal article URL was resolved
     - 'needs_review_supplementary': No citizen scientists credited, but unanalyzed supplementary material exists
     - 'inat_usage_only': No citizen scientists credited and no unanalyzed supplementary material
     - 'verified': Citizen scientists credited and verified
     """
-    if not result.paper.doi:
+    if not result.paper.doi and not result.paper.article_url:
         return "needs_doi_input"
 
     has_contributors = len(result.contributors) > 0 or len(result.citations) > 0
@@ -197,6 +201,7 @@ def save_scan_result_to_json(
     existing_matches = find_existing_paper_matches(
         paper_id=result.paper.id,
         doi=result.paper.doi,
+        article_url=result.paper.article_url,
         title=result.paper.title,
         year=result.paper.year,
         pdf_sha256=pdf_sha256,
@@ -232,6 +237,7 @@ def save_scan_result_to_json(
         "paper_id": result.paper.id,
         "paper_slug": paper_slug,
         "doi": result.paper.doi,
+        "article_url": result.paper.article_url,
         "title": result.paper.title,
         "year": result.paper.year,
         "journal": result.paper.journal,
@@ -275,6 +281,7 @@ def save_scan_result_to_json(
         "id": result.paper.id,
         "slug": paper_slug,
         "doi": result.paper.doi,
+        "article_url": result.paper.article_url,
         "title": result.paper.title,
         "authors": result.paper.authors,
         "journal": result.paper.journal,
