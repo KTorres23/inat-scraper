@@ -22,5 +22,27 @@
     "pdf_sha256": "3b6223a4677d5dc158201023efe61f296bc14d8ccd3244b4641c2f503cf711c6",
     "contributions_file": "data/contributions/pkpadmin_JESBC-2019-contents-pages-59-63_1.json",
     "diagnostics_file": "data/diagnostics/pkpadmin_JESBC-2019-contents-pages-59-63_1.json"
+  },
+  {
+    "id": "10.5281/zenodo.14495261",
+    "slug": "10.5281_zenodo.14495261",
+    "doi": "10.5281/zenodo.14495261",
+    "article_url": null,
+    "title": "Erthesina fullo (Thunberg, 1783) - first record of this invasive species in Greece (Hemiptera: Pentatomidae)",
+    "authors": [
+      "Zografou, Konstantina",
+      "Lupoli, Roland",
+      "van der Heyden, Torsten",
+      "Dioli, Paride"
+    ],
+    "journal": "University of Opole, Poland",
+    "year": 2024,
+    "status": "verified",
+    "contributors_count": 1,
+    "observations_count": 1,
+    "source_pdf": "submissions/HP-Acta18_Zografou et al_Erthesina fullo - first record in Greece.pdf",
+    "pdf_sha256": "6d3afc7e36091607b8682cbc540d8641d133e0491804cd15c6534d4c6ded4167",
+    "contributions_file": "data/contributions/10.5281_zenodo.14495261.json",
+    "diagnostics_file": "data/diagnostics/10.5281_zenodo.14495261.json"
   }
 ]
