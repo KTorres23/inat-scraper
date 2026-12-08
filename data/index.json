@@ -13,11 +13,11 @@
     "2021": "data/papers/2021.json",
     "2019": "data/papers/2019.json"
   },
-  "total_papers": 8,
+  "total_papers": 9,
   "total_observations": 22,
   "status_counts": {
     "needs_doi_input": 2,
     "inat_usage_only": 3,
-    "verified": 3
+    "verified": 4
   }
 }
