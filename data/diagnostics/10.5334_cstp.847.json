@@ -1,0 +1,124 @@
+{
+  "paper_id": "10.5334/cstp.847",
+  "paper_slug": "10.5334_cstp.847",
+  "doi": "10.5334/cstp.847",
+  "title": "The High Seas at Your Fingertips: A Case Study of the Living Sailor Leveraging Community Science to Answer Decades Old Questions in High Seas Biogeography",
+  "year": 2025,
+  "journal": "Citizen Science: Theory and Practice",
+  "status": "verified",
+  "diagnostics": {
+    "step_1_docling": {
+      "name": "1. IBM Docling Layout & Text Extraction",
+      "status": "success",
+      "page_count": 12,
+      "total_text_chars": 42438,
+      "header_preview": "The High Seas at Your Fingertips: A Case Study of the Living Sailor Leveraging Community Science to Answer Decades Old Questions in High Seas Biogeography\n\nTOM IWANICKI REBECCA R. HELM ID i\n\n*Author affiliations can be found in the back matter of this article\n\n## ABSTRACT\n\nThe open-ocean's surface is host to a community of strange creatures adapted for life at the air-sea interface (neustonic zone). One species, the by-the-wind sailor (Velella velella), occasionally washes ashore in high numbers, and its appearance makes the news. Bythe-wind sailors may play a key role in the ecology of the neustonic zone, but we know very little about their biology. Due to their conspicuous nature and rare occurrence, the study of by-the-wind sailors can be achieved only with a community of scientists. Here we introduce The Living Sailor Zooniverse project, which leveraged 11,115 iNaturalist observations to answer fundamental life history questions. A total of 1,169 volunteers classified cumulatively 67,926 subjects to determine three variables: count, condition, and direction of sail. Using a super-majority threshold of agreement among six volunteers per subject, volunteers were able to identify 10,105 by-the-wind sailors for at least one endpoint including 6,377 for sail direction. Subjects on which volunteer consensus proved difficult offered valuable information, and we provide insight for",
+      "detected_header_doi": "10.5334/cstp.847",
+      "tables_count": 0,
+      "tables_preview": [],
+      "quick_regex_observation_ids": [],
+      "acknowledgments_found": true,
+      "acknowledgments_preview": "## ACKNOWLEDGEMENTS\n\nThanks to Gabrielle Ellis, Matthew Carvalho, Ethan Barkalow, Vikram Venkatram, Charvee Dua, Delfina Bell, Emily Sweeney, Dora Pisula-Litoff, Solange Camacho, Matt Gardiner, Aaron Magtoto, Kate Satterfield, Jonah Owens for their technical support on this project. Special thanks to Zooniverse volunteers Larry Jensen, Zane Warden, Ashleigh Swett, and Amanda Cogan Barber for their contributions to the project and thoughtful feedback.\n",
+      "materials_examined_found": true,
+      "materials_examined_preview": "## METHODS\n"
+    },
+    "step_2_supplementary": {
+      "name": "2. Supplementary Material & External Repositories",
+      "status": "success",
+      "files_parsed": [],
+      "detected_external_links": [
+        "Supplemental File 1",
+        "Supplemental File 2"
+      ],
+      "detected_text_mentions": [
+        "SUPPLEMENTARY FILES",
+        "supplementary files"
+      ],
+      "observations_from_supp": [],
+      "contributors_from_supp": []
+    },
+    "step_3_llm": {
+      "name": "3. Local Qwen 2.5 Structured Reasoning (Ollama)",
+      "status": "success",
+      "model": "qwen2.5:7b",
+      "raw_output": {
+        "doi": "10.5334/cstp.847",
+        "title": "The High Seas at Your Fingertips: A Case Study of the Living Sailor Leveraging Community Science to Answer Decades Old Questions in High Seas Biogeography",
+        "authors": [
+          "TOM IWANICKI",
+          "REBECCA R. HELM"
+        ],
+        "journal": "Citizen Science: Theory and Practice",
+        "year": 2025,
+        "observations": [],
+        "contributors": [
+          {
+            "username": "christophermark",
+            "context": "Credited in paper text",
+            "role": "acknowledged_contributor"
+          }
+        ],
+        "supplementary_references": [
+          "Supplemental File 1",
+          "Supplemental File 2"
+        ]
+      },
+      "candidate_observations": [],
+      "candidate_contributors": [
+        {
+          "username": "christophermark",
+          "context": "Credited in paper text",
+          "role": "acknowledged_contributor"
+        }
+      ],
+      "llm_doi": "10.5334/cstp.847",
+      "llm_title": "The High Seas at Your Fingertips: A Case Study of the Living Sailor Leveraging Community Science to Answer Decades Old Questions in High Seas Biogeography"
+    },
+    "step_4_crossref": {
+      "name": "4. DOI & Academic Metadata Resolution (Crossref)",
+      "status": "success",
+      "header_doi": "10.5334/cstp.847",
+      "llm_doi": "10.5334/cstp.847",
+      "selected_doi": "10.5334/cstp.847",
+      "doi_source": "Header (First Page - Priority)",
+      "crossref_resolved": true,
+      "title": "The High Seas at Your Fingertips: A Case Study of the Living Sailor Leveraging Community Science to Answer Decades Old Questions in High Seas Biogeography",
+      "authors": [
+        "Tom Iwanicki",
+        "Rebecca R. Helm"
+      ],
+      "journal": "Citizen Science: Theory and Practice",
+      "year": 2025,
+      "doi_url": "https://doi.org/10.5334/cstp.847"
+    },
+    "step_5_inat_ground_truth": {
+      "name": "5. iNaturalist API Ground Truth Verification",
+      "status": "success",
+      "total_candidate_obs": 0,
+      "verified_observations": [],
+      "rejected_observation_ids": [],
+      "candidate_usernames_checked": [
+        "christophermark"
+      ],
+      "verified_usernames": [
+        "christophermark"
+      ],
+      "rejected_usernames": []
+    },
+    "step_6_curated_citations": {
+      "name": "6. Curated Citations & Database Ingestion",
+      "status": "success",
+      "total_citations": 1,
+      "citations": [
+        {
+          "contributor": "christophermark",
+          "observation_id": null,
+          "role": "acknowledged_contributor",
+          "context": "Credited in paper text",
+          "source": "acknowledgments"
+        }
+      ],
+      "saved_to_db": true
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "paper_id": "10.5334/cstp.847",
+  "paper_slug": "10.5334_cstp.847",
+  "doi": "10.5334/cstp.847",
+  "article_url": null,
+  "title": "The High Seas at Your Fingertips: A Case Study of the Living Sailor Leveraging Community Science to Answer Decades Old Questions in High Seas Biogeography",
+  "year": 2025,
+  "journal": "Citizen Science: Theory and Practice",
+  "status": "verified",
+  "source_pdf": "submissions/68ecc97e9435e.pdf",
+  "pdf_sha256": "6a32e91c23cfe328399287c92c31ba5a5978054370f60e8412fda77f8f6b33c8",
+  "replaced_entries": [],
+  "contributions": [
+    {
+      "inat_user_id": 739350,
+      "inat_username": "christophermark",
+      "observation_id": null,
+      "citation_role": "acknowledged_contributor",
+      "context_snippet": "Credited in paper text",
+      "source": "acknowledgments"
+    }
+  ]
+}

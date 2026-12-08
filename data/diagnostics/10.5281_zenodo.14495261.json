@@ -1,0 +1,119 @@
+{
+  "paper_id": "10.5281/zenodo.14495261",
+  "paper_slug": "10.5281_zenodo.14495261",
+  "doi": "10.5281/zenodo.14495261",
+  "title": "Erthesina fullo (Thunberg, 1783) - first record of this invasive species in Greece (Hemiptera: Pentatomidae)",
+  "year": 2024,
+  "journal": "University of Opole, Poland",
+  "status": "verified",
+  "diagnostics": {
+    "step_1_docling": {
+      "name": "1. IBM Docling Layout & Text Extraction",
+      "status": "success",
+      "page_count": 3,
+      "total_text_chars": 7441,
+      "header_preview": "<!-- image -->\n\n## Erthesina fullo (Thunberg, 1783) - first record of this invasive species in Greece (Hemiptera: Pentatomidae)\n\n<!-- image -->\n\nKONSTANTINA ZOGRAFOU 1 , ROLAND LUPOLI 2* , TORSTEN VAN DER HEYDEN 3 , PARIDE DIOLI 4\n\n1 Department of Biological Applications &amp; Technology, University of Ioannina, GR-45110 Ioannina, Greece; e-mail: dina.zografou@uoi.gr; 2 79 rue Jules Ferry, F-94120 Fontenay-sous-Bois, France; e-mail: lupoli@free.fr; 3 Immenweide 83, D-22523 Hamburg, Germany; e-mail: tmvdh@web.de; 4 Museo di Storia Naturale, Sezione di Entomologia, Corso Venezia 55, I-20121 Milan, Italy; e-mail: paridedioli@virgilio.it\n\n*corresponding author\n\nAbstract. Since the first European observation in 2015 of Erthesina fullo (Thunberg, 1783) (Hemiptera: Heteroptera: Pentatomidae: Halyini) in Albania in the region of Durrës and Tirana, observations have remained limited to this 40 km wide region. The number of observations of E. fullo increased significantly in this region in 2023 and 2024. For the first time, we mention the presence of an adult and a nymph in Greece. The specimens were observed in October 2024 in Rio in the Peloponnesus near the port of Patras.\n\nKey words: true bugs, Heteroptera, Pentatomoidea, Halyini, Yellow Spotted Stink Bug, invasive pest, new record, Greece.\n\n## Introduction\n\nErthesina fullo (Thunberg, 1783) (Hemiptera: Heteroptera: Pentatomidae: Haly",
+      "detected_header_doi": "10.5281/zenodo.14495261",
+      "tables_count": 0,
+      "tables_preview": [],
+      "quick_regex_observation_ids": [
+        135025670
+      ],
+      "acknowledgments_found": false,
+      "acknowledgments_preview": "",
+      "materials_examined_found": false,
+      "materials_examined_preview": ""
+    },
+    "step_2_supplementary": {
+      "name": "2. Supplementary Material & External Repositories",
+      "status": "success",
+      "files_parsed": [],
+      "detected_external_links": [
+        "http://doi.org/10.5281/zenodo.3882222",
+        "http://doi.org/10.5281/zenodo.4918310"
+      ],
+      "detected_text_mentions": [],
+      "observations_from_supp": [],
+      "contributors_from_supp": []
+    },
+    "step_3_llm": {
+      "name": "3. Local Qwen 2.5 Structured Reasoning (Ollama)",
+      "status": "success",
+      "model": "qwen2.5:7b",
+      "raw_output": {
+        "doi": null,
+        "title": "First record of Erthesina fullo (Thunberg, 1783) in Greece (Hemiptera: Pentatomidae)",
+        "authors": [
+          "Konstantina Zografou",
+          "Roland Lupoli",
+          "Torsten van der Heyden",
+          "Paride Dioli"
+        ],
+        "journal": null,
+        "year": 2024,
+        "observations": [],
+        "contributors": [],
+        "supplementary_references": []
+      },
+      "candidate_observations": [],
+      "candidate_contributors": [],
+      "llm_doi": null,
+      "llm_title": "First record of Erthesina fullo (Thunberg, 1783) in Greece (Hemiptera: Pentatomidae)"
+    },
+    "step_4_crossref": {
+      "name": "4. DOI & Academic Metadata Resolution (Crossref)",
+      "status": "success",
+      "header_doi": "10.5281/zenodo.14495261",
+      "llm_doi": null,
+      "selected_doi": "10.5281/zenodo.14495261",
+      "doi_source": "Header (First Page - Priority)",
+      "crossref_resolved": true,
+      "title": "Erthesina fullo (Thunberg, 1783) - first record of this invasive species in Greece (Hemiptera: Pentatomidae)",
+      "authors": [
+        "Zografou, Konstantina",
+        "Lupoli, Roland",
+        "van der Heyden, Torsten",
+        "Dioli, Paride"
+      ],
+      "journal": "University of Opole, Poland",
+      "year": 2024,
+      "doi_url": "https://doi.org/10.5281/zenodo.14495261"
+    },
+    "step_5_inat_ground_truth": {
+      "name": "5. iNaturalist API Ground Truth Verification",
+      "status": "success",
+      "total_candidate_obs": 1,
+      "verified_observations": [
+        {
+          "id": 135025670,
+          "taxon": "Erthesina fullo",
+          "common_name": "Yellow-spotted Stink Bug",
+          "observer": "leonardo_antonio",
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/230245637/medium.jpeg",
+          "quality_grade": "research"
+        }
+      ],
+      "rejected_observation_ids": [],
+      "candidate_usernames_checked": [],
+      "verified_usernames": [
+        "leonardo_antonio"
+      ],
+      "rejected_usernames": []
+    },
+    "step_6_curated_citations": {
+      "name": "6. Curated Citations & Database Ingestion",
+      "status": "success",
+      "total_citations": 1,
+      "citations": [
+        {
+          "contributor": "leonardo_antonio",
+          "observation_id": 135025670,
+          "role": "distribution_record",
+          "context": "Direct observation citation in paper text or embedded hyperlink",
+          "source": "main_paper"
+        }
+      ],
+      "saved_to_db": true
+    }
+  }
+}

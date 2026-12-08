@@ -1,0 +1,192 @@
+{
+  "paper_id": "pkpadmin,+JESBC-2019-contents-pages-59-63+(1)",
+  "paper_slug": "pkpadmin_JESBC-2019-contents-pages-59-63_1",
+  "doi": null,
+  "title": "Promachus dimidiatus Curran (Diptera: Asilidae): a robber fly genus and species new to British Columbia",
+  "year": 2024,
+  "journal": null,
+  "status": "needs_doi_input",
+  "diagnostics": {
+    "step_1_docling": {
+      "name": "1. IBM Docling Layout & Text Extraction",
+      "status": "success",
+      "page_count": 5,
+      "total_text_chars": 11806,
+      "header_preview": "!\n\n## SCIENTIFIC NOTE\n\n## Promachus dimidiatus Curran (Diptera: Asilidae): a robber fly genus and species new to British Columbia\n\n## R. A. C A N N I N G S1, T. E H L E R S2, A. M A N W E I L E R3, T. K O H L E R3, E. H A Y E S3, AND D. K N O P P4\n\nPromachus dimidiatus Curran (Figs. 1, 2) is a large grassland robber fly native to western North America, and ranging from southern Manitoba and northern Saskatchewan west to Alberta and south to Utah, New Mexico, Kansas and Wisconsin (Fisher and Wilcox 1997; Cannings 2014). This note records the genus and species for the first time in British Columbia (BC).\n\n<!-- image -->\n\n!\n\nFigure 1. Promachus dimidiatus, male. Photographed by Denis Knopp, Vernon, BC (50.22976ϒN, 119.2986ϒW), 21 June 2018.\n\n1Corresponding author: Royal British Columbia Museum, 675 Belleville Street, Victoria, BC V8W 9W2; rcannings@royalbcmuseum.bc.ca\n\n2Masse Environmental Consultants Ltd., 812 Vernon Street, Nelson, BC, V0G 2J0\n\n3Department of National Defence, Government of Canada, 7 -5535 Korea Road, Chilliwack, BC, V2R 5P2\n\n447330 Extrom Road, Chilliwack, BC, V2R 4V1\n\n!\n\n!\n\nDuring a survey of arthropods at risk at the Vernon Military Camp, Department of National Defence (DND) in Vernon, BC (Masse Environmental Consultants 2019), Tyson Ehlers and a team of biologists discovered a population of P. dimidiatus at a grassland site (50.22974ϒN, 119.29874ϒW) approxim",
+      "detected_header_doi": null,
+      "tables_count": 0,
+      "tables_preview": [],
+      "quick_regex_observation_ids": [],
+      "acknowledgments_found": true,
+      "acknowledgments_preview": "## ACKNOWLEDGEMENTS\n\nWe thank the Department of National Defence for access to the study site; Rachel McDonald (Senior Environmental Advisor) gave us permission to publish DND data. We thank Eric Fisher for his opinion on the identity of the flies in the 2018 photographs and for commenting on the manuscript.\n",
+      "materials_examined_found": false,
+      "materials_examined_preview": ""
+    },
+    "step_2_supplementary": {
+      "name": "2. Supplementary Material & External Repositories",
+      "status": "success",
+      "files_parsed": [],
+      "detected_external_links": [],
+      "detected_text_mentions": [],
+      "observations_from_supp": [],
+      "contributors_from_supp": []
+    },
+    "step_3_llm": {
+      "name": "3. Local Qwen 2.5 Structured Reasoning (Ollama)",
+      "status": "success",
+      "model": "qwen2.5:7b",
+      "raw_output": {
+        "doi": null,
+        "title": "Promachus dimidiatus Curran (Diptera: Asilidae): a robber fly genus and species new to British Columbia",
+        "authors": [
+          "R. A. Cannings",
+          "T. Ehlers",
+          "A. Manweiler",
+          "T. Kohler",
+          "E. Hayes",
+          "D. Knopp"
+        ],
+        "journal": null,
+        "year": 2024,
+        "observations": [
+          {
+            "id": 18905860,
+            "url": "https://www.inaturalist.org/observations/18905860"
+          }
+        ],
+        "contributors": [
+          {
+            "username": "denis knopp",
+            "context": "Credited in paper text",
+            "role": "acknowledged_contributor"
+          },
+          {
+            "username": "tyson ehlers",
+            "context": "Credited in paper text",
+            "role": "acknowledged_contributor"
+          },
+          {
+            "username": "angela manweiler",
+            "context": "Credited in paper text",
+            "role": "acknowledged_contributor"
+          },
+          {
+            "username": "todd kohler",
+            "context": "Credited in paper text",
+            "role": "acknowledged_contributor"
+          },
+          {
+            "username": "erik hayes",
+            "context": "Credited in paper text",
+            "role": "acknowledged_contributor"
+          }
+        ],
+        "supplementary_references": []
+      },
+      "candidate_observations": [
+        {
+          "id": 18905860,
+          "url": "https://www.inaturalist.org/observations/18905860"
+        }
+      ],
+      "candidate_contributors": [
+        {
+          "username": "denis knopp",
+          "context": "Credited in paper text",
+          "role": "acknowledged_contributor"
+        },
+        {
+          "username": "tyson ehlers",
+          "context": "Credited in paper text",
+          "role": "acknowledged_contributor"
+        },
+        {
+          "username": "angela manweiler",
+          "context": "Credited in paper text",
+          "role": "acknowledged_contributor"
+        },
+        {
+          "username": "todd kohler",
+          "context": "Credited in paper text",
+          "role": "acknowledged_contributor"
+        },
+        {
+          "username": "erik hayes",
+          "context": "Credited in paper text",
+          "role": "acknowledged_contributor"
+        }
+      ],
+      "llm_doi": null,
+      "llm_title": "Promachus dimidiatus Curran (Diptera: Asilidae): a robber fly genus and species new to British Columbia"
+    },
+    "step_4_crossref": {
+      "name": "4. DOI & Academic Metadata Resolution (Crossref)",
+      "status": "fallback",
+      "header_doi": null,
+      "llm_doi": null,
+      "selected_doi": null,
+      "doi_source": "Header (First Page - Priority)",
+      "crossref_resolved": false,
+      "title": "Promachus dimidiatus Curran (Diptera: Asilidae): a robber fly genus and species new to British Columbia",
+      "authors": [
+        "R. A. Cannings",
+        "T. Ehlers",
+        "A. Manweiler",
+        "T. Kohler",
+        "E. Hayes",
+        "D. Knopp"
+      ],
+      "journal": null,
+      "year": 2024,
+      "doi_url": null
+    },
+    "step_5_inat_ground_truth": {
+      "name": "5. iNaturalist API Ground Truth Verification",
+      "status": "success",
+      "total_candidate_obs": 1,
+      "verified_observations": [
+        {
+          "id": 18905860,
+          "taxon": "Promachus dimidiatus",
+          "common_name": "Great Plains Lion Fly",
+          "observer": "tyson_ehlers",
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/28974944/medium.jpg",
+          "quality_grade": "research"
+        }
+      ],
+      "rejected_observation_ids": [],
+      "candidate_usernames_checked": [
+        "erik hayes",
+        "denis knopp",
+        "tyson ehlers",
+        "angela manweiler",
+        "todd kohler"
+      ],
+      "verified_usernames": [
+        "tyson_ehlers"
+      ],
+      "rejected_usernames": [
+        "erik hayes",
+        "denis knopp",
+        "tyson ehlers",
+        "angela manweiler",
+        "todd kohler"
+      ]
+    },
+    "step_6_curated_citations": {
+      "name": "6. Curated Citations & Database Ingestion",
+      "status": "success",
+      "total_citations": 1,
+      "citations": [
+        {
+          "contributor": "tyson_ehlers",
+          "observation_id": 18905860,
+          "role": "distribution_record",
+          "context": "Cited in paper",
+          "source": "main_paper"
+        }
+      ],
+      "saved_to_db": true
+    }
+  }
+}
