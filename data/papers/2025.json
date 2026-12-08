@@ -58,6 +58,24 @@
     "diagnostics_file": "data/diagnostics/10.3958_059.050.0304.json"
   },
   {
+    "id": "10.3390/d17070463",
+    "slug": "10.3390_d17070463",
+    "doi": "10.3390/d17070463",
+    "article_url": null,
+    "title": "Updated List of Oklahoma Tiger Beetles (Coleoptera: Cicindelidae) with Notes on Their Distribution and Conservation Status",
+    "authors": [
+      "Alexander J. Harman",
+      "W. Wyatt Hoback"
+    ],
+    "journal": "Diversity",
+    "year": 2025,
+    "status": "needs_review_supplementary",
+    "contributors_count": 0,
+    "observations_count": 0,
+    "source_pdf": "submissions/diversity-17-00463.pdf",
+    "pdf_sha256": "c63ad9a4ebcf4a720a2cf2e8e354d791656e5db7d9de222a033e4e2a9eaaf2f7",
+    "contributions_file": "data/contributions/10.3390_d17070463.json",
+    "diagnostics_file": "data/diagnostics/10.3390_d17070463.json"
     "id": "10.5334/cstp.847",
     "slug": "10.5334_cstp.847",
     "doi": "10.5334/cstp.847",
