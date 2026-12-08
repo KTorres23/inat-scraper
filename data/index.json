@@ -2,20 +2,22 @@
   "years": [
     "unknown",
     "2025",
+    "2024",
     "2021",
     "2019"
   ],
   "year_files": {
     "unknown": "data/papers/unknown.json",
     "2025": "data/papers/2025.json",
+    "2024": "data/papers/2024.json",
     "2021": "data/papers/2021.json",
     "2019": "data/papers/2019.json"
   },
-  "total_papers": 5,
-  "total_observations": 21,
+  "total_papers": 7,
+  "total_observations": 22,
   "status_counts": {
-    "needs_doi_input": 1,
-    "inat_usage_only": 1,
+    "needs_doi_input": 2,
+    "inat_usage_only": 2,
     "verified": 3
   }
 }

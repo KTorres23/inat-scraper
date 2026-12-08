@@ -1,0 +1,95 @@
+{
+  "paper_id": "10.12933/therya-19-776",
+  "paper_slug": "10.12933_therya-19-776",
+  "doi": "10.12933/therya-19-776",
+  "title": "The vulnerable colombian weasel Mustela felipei (Carnivora): new record from Colombia and a review of its distribution in protected areas",
+  "year": 2019,
+  "journal": "Therya",
+  "status": "inat_usage_only",
+  "diagnostics": {
+    "step_1_docling": {
+      "name": "1. IBM Docling Layout & Text Extraction",
+      "status": "success",
+      "page_count": 4,
+      "total_text_chars": 21442,
+      "header_preview": "## The vulnerable colombian weasel Mustela felipei (Carnivora): new record from Colombia and a review of its distribution in protected areas\n\nJuan M. de Roux 1 , Elkin A. Noguera-Urbano 2 , Héctor E. Ramírez-Chaves 3 *\n\n- 1 Pontificia Universidad Javeriana de Cali, Calle 18 # 118-250, Cali. Colombia. Email: juanderoux@yahoo.com\n- 2 Instituto de Investigación de Recursos Biológicos, Alexander von Humboldt. Avenida Paseo Bolívar (Circunvalar) 16-20, Bogotá. D.C., Colombia. Email: elkalexno@gmail.com\n- 3 Departamento de Ciencias Biológicas, Facultad de Ciencias Exactas y Naturales, Universidad de Caldas, Manizales. Caldas, Colombia. Email: hector.ramirez@ucaldas.edu.co (HRC)\n* Corresponding autor\n\nThe Colombian weasel Mustela felipei is considered the rarest Neotropical carnivore only known from four localities in Colombia and one in Ecuador. It is considered Vulnerable on the IUCN Red List along its distributional range. We present an unexpected photographic record of a living specimen from Colombia that shed lights on its distribution on the Western Cordillera of Colombia, where it was previously known from single a record obtained on 1986. This is the first confirmed record of the Colombian weasel during the 21 st century. Finally, we discuss the species' occurrence in protected areas of Colombia, to provide tools for the conservation of this rare species.\n\nLa comadreja colombi",
+      "detected_header_doi": "10.12933/therya-19-776",
+      "tables_count": 1,
+      "tables_preview": [
+        "| Locality                                                                                            | Coordinates                    |   Elevation | Date and bases of record       |\n|-----------------------------------------------------------------------------------------------------|--------------------------------|-------------|--------------------------------|\n|                               "
+      ],
+      "quick_regex_observation_ids": [],
+      "acknowledgments_found": true,
+      "acknowledgments_preview": "## Acknowledgements\n\nWe thank the Vicerrectoría de Investigaciones, Universidad de Caldas, and Bruce D. Patterson and the Science and Scholarship Committee of the Field Museum of Natural History (FMNH), Chicago, for allowing us the access to the information of specimens at the FMNH and support. Thanks to BioModelos, an initiative that seeks to improve the knowledge of the distributions of the species from Colombia based on expert collaboration.\n",
+      "materials_examined_found": true,
+      "materials_examined_preview": "## Material and methods\n\nWe report an unexpected record of a living specimen based on photographs obtained on February 26, 2011, in the main house of finca Morobia, located in the km 24 in the Cali-Buenaventura road (3.544745° N, -76.615324° W, 1,780 masl). El Carmen, Dagua, department of Valle del Cauca, Colombia. The identification was made based on its small size, short tail lacking a black tip, darker coloration, and the presence of a ventral spot on its chest or neck that is the same color as the dorsum (Izor and de la Torre 1978).\n\nThe new locality is placed between the 1,750 and the 1,8"
+    },
+    "step_2_supplementary": {
+      "name": "2. Supplementary Material & External Repositories",
+      "status": "success",
+      "files_parsed": [],
+      "detected_external_links": [],
+      "detected_text_mentions": [],
+      "observations_from_supp": [],
+      "contributors_from_supp": []
+    },
+    "step_3_llm": {
+      "name": "3. Local Qwen 2.5 Structured Reasoning (Ollama)",
+      "status": "success",
+      "model": "qwen2.5:7b",
+      "raw_output": {
+        "doi": null,
+        "title": "The vulnerable colombian weasel Mustela felipei (Carnivora): new record from Colombia and a review of its distribution in protected areas",
+        "authors": [
+          "Juan M. de Roux",
+          "Elkin A. Noguera-Urbano",
+          "Héctor E. Ramírez-Chaves"
+        ],
+        "journal": null,
+        "year": 2019,
+        "observations": [],
+        "contributors": [],
+        "supplementary_references": []
+      },
+      "candidate_observations": [],
+      "candidate_contributors": [],
+      "llm_doi": null,
+      "llm_title": "The vulnerable colombian weasel Mustela felipei (Carnivora): new record from Colombia and a review of its distribution in protected areas"
+    },
+    "step_4_crossref": {
+      "name": "4. DOI & Academic Metadata Resolution (Crossref)",
+      "status": "success",
+      "header_doi": "10.12933/therya-19-776",
+      "llm_doi": null,
+      "selected_doi": "10.12933/therya-19-776",
+      "doi_source": "Header (First Page - Priority)",
+      "crossref_resolved": true,
+      "title": "The vulnerable colombian weasel Mustela felipei (Carnivora): new record from Colombia and a review of its distribution in protected areas",
+      "authors": [
+        "Juan M. de Roux",
+        "Elkin A. Noguera-Urbano",
+        "Héctor E. Ramírez-Chaves"
+      ],
+      "journal": "Therya",
+      "year": 2019,
+      "doi_url": "https://doi.org/10.12933/therya-19-776"
+    },
+    "step_5_inat_ground_truth": {
+      "name": "5. iNaturalist API Ground Truth Verification",
+      "status": "success",
+      "total_candidate_obs": 0,
+      "verified_observations": [],
+      "rejected_observation_ids": [],
+      "candidate_usernames_checked": [],
+      "verified_usernames": [],
+      "rejected_usernames": []
+    },
+    "step_6_curated_citations": {
+      "name": "6. Curated Citations & Database Ingestion",
+      "status": "success",
+      "total_citations": 0,
+      "citations": [],
+      "saved_to_db": true
+    }
+  }
+}
