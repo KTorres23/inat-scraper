@@ -1,0 +1,173 @@
+{
+  "paper_id": "10.3390/d17070463",
+  "paper_slug": "10.3390_d17070463",
+  "doi": "10.3390/d17070463",
+  "title": "Updated List of Oklahoma Tiger Beetles (Coleoptera: Cicindelidae) with Notes on Their Distribution and Conservation Status",
+  "year": 2025,
+  "journal": "Diversity",
+  "status": "needs_review_supplementary",
+  "diagnostics": {
+    "step_1_docling": {
+      "name": "1. IBM Docling Layout & Text Extraction",
+      "status": "success",
+      "page_count": 19,
+      "total_text_chars": 49601,
+      "header_preview": "<!-- image -->\n\n<!-- image -->\n\nArticle\n\n## Updated List of Oklahoma Tiger Beetles (Coleoptera: Cicindelidae) with Notes on Their Distribution and Conservation Status\n\n<!-- image -->\n\n<!-- image -->\n\nAlexander J. Harman 1, * andW. Wyatt Hoback 2\n\n- 1 Santa BarbaraMuseumof Natural History, Santa Barbara, CA 93105, USA\n- 2 Department of Entomology and Plant Pathology, Oklahoma State University, Stillwater, OK 74078, USA; whoback@okstate.edu\n* Correspondence: aharman@sbnature2.org\n\n## Abstract\n\nTiger beetles are a family of predatory beetles characterized by their large eyes, long legs, and often bright colors. While popular with researchers, insect collectors, and photographers, the distribution of species in Oklahoma remains relatively understudied. Recently, three species were added to the state list, bringing the total to 39 species, the third highest in the United States. Knowledge of a species' distribution is often characterized at the county level in the United States, with Oklahoma having 77 counties. Using collection records and community science submissions, we increased the number of documented county records 68%, from 461 to 776. In addition to reporting the county-level distributions for each species in the state, we discuss the utility of community science platforms for documenting species distribution records. We also present habitats that are utilized by these spe",
+      "detected_header_doi": "10.3390/d17070463",
+      "tables_count": 1,
+      "tables_preview": [
+        "| OSEC   | K.C. Emerson EntomologyMuseum, Oklahoma State University   |\n|--------|------------------------------------------------------------|\n| SEMC   | SnowEntomological Museum, University of Kansas             |\n| OMNH   | SamNobel Museumof Natural History, University of Oklahoma  |"
+      ],
+      "quick_regex_observation_ids": [],
+      "acknowledgments_found": false,
+      "acknowledgments_preview": "",
+      "materials_examined_found": true,
+      "materials_examined_preview": "## 2. Materials and Methods\n\nNew county records were obtained through specimen collection, examining museum records, and exploring iNaturalist, a community science database. Specimens were collected by the first author, AJH, from 2019 to 2024, during which an effort was made to collect all the tiger beetle species that occurred in Oklahoma. This corresponded with a statewide grasshopper survey [20], during which many of the habitats visited, such as exposed clay, sand dunes, and saline flats, were also habitats favored by tiger beetles (Figure 2). Additional collecting took place during studie"
+    },
+    "step_2_supplementary": {
+      "name": "2. Supplementary Material & External Repositories",
+      "status": "success",
+      "files_parsed": [],
+      "detected_external_links": [
+        "Text mention: Appendix A"
+      ],
+      "detected_text_mentions": [
+        "Appendix A"
+      ],
+      "observations_from_supp": [],
+      "contributors_from_supp": []
+    },
+    "step_3_llm": {
+      "name": "3. Local Qwen 2.5 Structured Reasoning (Ollama)",
+      "status": "success",
+      "model": "qwen2.5:7b",
+      "raw_output": {
+        "doi": "10.1007/s10531-025-03105-x",
+        "title": "Updated List of Oklahoma Tiger Beetles (Coleoptera: Cicindelidae) with Notes on Their Distribution and Conservation Status",
+        "authors": [
+          "Alexander J. Harman",
+          "W. Wyatt Hoback"
+        ],
+        "journal": null,
+        "year": 2025,
+        "observations": [
+          {
+            "id": 149026,
+            "context": "Mentioned in paper text",
+            "role": "distribution_record"
+          }
+        ],
+        "contributors": [
+          {
+            "username": "jay pruett",
+            "context": "Credited in paper text",
+            "role": "acknowledged_contributor"
+          },
+          {
+            "username": "bill carrell",
+            "context": "Credited in paper text",
+            "role": "acknowledged_contributor"
+          },
+          {
+            "username": "r.j. baltierra",
+            "context": "Credited in paper text",
+            "role": "acknowledged_contributor"
+          },
+          {
+            "username": "gus barksdale",
+            "context": "Credited in paper text",
+            "role": "acknowledged_contributor"
+          },
+          {
+            "username": "megan migues",
+            "context": "Credited in paper text",
+            "role": "acknowledged_contributor"
+          }
+        ],
+        "supplementary_references": []
+      },
+      "candidate_observations": [
+        {
+          "id": 149026,
+          "context": "Mentioned in paper text",
+          "role": "distribution_record"
+        }
+      ],
+      "candidate_contributors": [
+        {
+          "username": "jay pruett",
+          "context": "Credited in paper text",
+          "role": "acknowledged_contributor"
+        },
+        {
+          "username": "bill carrell",
+          "context": "Credited in paper text",
+          "role": "acknowledged_contributor"
+        },
+        {
+          "username": "r.j. baltierra",
+          "context": "Credited in paper text",
+          "role": "acknowledged_contributor"
+        },
+        {
+          "username": "gus barksdale",
+          "context": "Credited in paper text",
+          "role": "acknowledged_contributor"
+        },
+        {
+          "username": "megan migues",
+          "context": "Credited in paper text",
+          "role": "acknowledged_contributor"
+        }
+      ],
+      "llm_doi": "10.1007/s10531-025-03105-x",
+      "llm_title": "Updated List of Oklahoma Tiger Beetles (Coleoptera: Cicindelidae) with Notes on Their Distribution and Conservation Status"
+    },
+    "step_4_crossref": {
+      "name": "4. DOI & Academic Metadata Resolution (Crossref)",
+      "status": "success",
+      "header_doi": "10.3390/d17070463",
+      "llm_doi": "10.1007/s10531-025-03105-x",
+      "selected_doi": "10.3390/d17070463",
+      "doi_source": "Header (First Page - Priority)",
+      "crossref_resolved": true,
+      "title": "Updated List of Oklahoma Tiger Beetles (Coleoptera: Cicindelidae) with Notes on Their Distribution and Conservation Status",
+      "authors": [
+        "Alexander J. Harman",
+        "W. Wyatt Hoback"
+      ],
+      "journal": "Diversity",
+      "year": 2025,
+      "doi_url": "https://doi.org/10.3390/d17070463"
+    },
+    "step_5_inat_ground_truth": {
+      "name": "5. iNaturalist API Ground Truth Verification",
+      "status": "success",
+      "total_candidate_obs": 0,
+      "verified_observations": [],
+      "rejected_observation_ids": [],
+      "candidate_usernames_checked": [
+        "jay pruett",
+        "bill carrell",
+        "r.j. baltierra",
+        "megan migues",
+        "gus barksdale"
+      ],
+      "verified_usernames": [],
+      "rejected_usernames": [
+        "jay pruett",
+        "bill carrell",
+        "r.j. baltierra",
+        "megan migues",
+        "gus barksdale"
+      ]
+    },
+    "step_6_curated_citations": {
+      "name": "6. Curated Citations & Database Ingestion",
+      "status": "success",
+      "total_citations": 0,
+      "citations": [],
+      "saved_to_db": true
+    }
+  }
+}
